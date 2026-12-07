@@ -1,0 +1,3 @@
+52 feasible free=9 
+56 infeasible free=3 [(0, 0, 12), (0, 0, 52), (0, 0, 56), (0, 1, 15), (1, 0, 55)]
+60 INCONSISTENT(linear) 

@@ -1,0 +1,6 @@
+# Farkas certificate for H(56): type (a e b) of the unknown class representative, multiplier lambda
+# sum lambda * (count(type) - span count) over these rows: linear part 0, constant part < 0
+0 0 12 12/13
+0 0 56 1
+0 1 15 2/13
+1 0 55 2/13
