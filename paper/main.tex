@@ -950,6 +950,50 @@ If (Z$_{12}$) holds, then $\mathcal T_{23}\in G(1)$ violates (C$_{13}$) and $\ma
 \end{proof}
 The list of shapes in the proof agrees with a computer enumeration over all $J$ (weight $28$ occurs only for $(|J|,a,|U|)=(0,13,3)$, $(3,7,1)$, $(4,8,0)$, the last excluded by Lemma~\ref{o5local}), and the possible patterns of $B$ in shape (II) were enumerated by a separate script, in agreement with steps (iii) and (iv) (single implementations, not in the repository). We have not been able to exclude the remaining weights, so Proposition~\ref{o5word} does not yet lead to a contradiction.
 
+\emph{The form $B^\top B$ modulo $3$.} We return to the matrix $B$ and work over $\mathbb F_3$. For a symmetric bilinear form $\beta$ on a finite-dimensional $\mathbb F_3$-space, the \emph{rank} of $\beta$ is the dimension of the induced non-degenerate form on the quotient by the radical, and the \emph{discriminant} $\operatorname{disc}\beta\in\mathbb F_3^\times/(\mathbb F_3^\times)^2=\{1,-1\}$ is the class of the Gram determinant of that induced form; $-1$ is a non-square. Non-degenerate forms over $\mathbb F_3$ are classified by dimension and discriminant. Let $U_{\mathcal E}=\mathbb F_3^{27}$ have coordinates indexed by the orbits of exterior lines and $\mathbf 1^\perp=\{x\in U_{\mathcal E}:\sum_{\mathcal E}x_{\mathcal E}=0\}$; note $\mathbf 1\in\mathbf 1^\perp$. Let $G=B^\top B$ and let $r$ be the rank of the form $G|_{\mathbf 1^\perp}$, $(x,y)\mapsto x^\top Gy$. Identify the labels $\{0,1,2\}$ with $\mathbb F_3$ and let $F\in\mathbb F_3^{27\times13}$ have the words $f_{\mathcal E}$ as rows.
+
+\begin{proposition}\label{o5mod3}
+Over $\mathbb F_3$, $G|_{\mathbf 1^\perp}=FF^\top|_{\mathbf 1^\perp}$. Hence $r\le13$, and if $r=13$ then $\operatorname{disc}G|_{\mathbf 1^\perp}=1$.
+\end{proposition}
+\begin{proof}
+By (F2) and the diagonal values $G_{\mathcal E\mathcal E}=4+4+1+1=10$ (from the column entries $2,2,1,1$ in (F3)) and $a(\mathcal E,\mathcal E)=13$, we have $A=18I+5J-G$ over $\mathbb Z$, so $G\equiv2J-A\pmod3$. For $s,t\in\mathbb F_3$, $[s=t]=1-(s-t)^2$; summing over the $13$ coordinates, $A\equiv J-u\mathbf 1^\top-\mathbf 1u^\top-FF^\top$ with $u_{\mathcal E}=f_{\mathcal E}\cdot f_{\mathcal E}$ (diagonal included). So $G\equiv J+u\mathbf 1^\top+\mathbf 1u^\top+FF^\top$, and $x^\top Jy=x^\top u\mathbf 1^\top y=x^\top\mathbf 1u^\top y=0$ for $x,y\in\mathbf 1^\perp$. Let $D=F^\top(\mathbf 1^\perp)\subseteq\mathbb F_3^{13}$, with the standard form. Since $x^\top FF^\top y=(F^\top x)\cdot(F^\top y)$ and $F^\top\colon\mathbf 1^\perp\to D$ is onto, the radical of $G|_{\mathbf 1^\perp}$ is the preimage of $\operatorname{rad}D$, and the induced form is isometric to $D/\operatorname{rad}D$. So $r\le\dim D\le13$, and if $r=13$ then $D=\mathbb F_3^{13}$ with the form $I_{13}$, of discriminant $1$.
+\end{proof}
+Only (F2) and the diagonal value from (F3) are used, not (F1) or (F4). The bound $r\le13$ and the discriminant are conditions on $B$ alone. Dually, (T3) gives the same statement for $BB^\top$, with the words $(c_P(\mathcal X))_P$ (classes at each $P$ identified with $\mathbb F_3$ in any way) in place of $F$.
+
+Let $V=\mathbb F_3^{27}$, with coordinates indexed by the orbits of free points and the standard form, and $W=B(\mathbf 1^\perp)\subseteq V$; here $B$ maps $U_{\mathcal E}$ to $V$, so $W$ lies on the side of the rows of $B$. Let $Y=W\cap W^\perp$, $k=\dim Y$, $N=W/Y$ and $P=W^\perp/Y$, with the induced forms. Note $W^\perp=\{y:B^\top y\in\langle\mathbf 1\rangle\}$.
+
+\begin{lemma}\label{o5cois}
+The induced form of $G|_{\mathbf 1^\perp}$ is isometric to $N$, so $r=\dim N$, and $\operatorname{disc}N=(-1)^k\operatorname{disc}P$, $27=2k+r+\dim P$. If $W$ is coisotropic \textup{(}$W^\perp\subseteq W$\textup{)}, then $\operatorname{disc}N=(-1)^{(27-r)/2}$.
+\end{lemma}
+\begin{proof}
+$x^\top Gy=(Bx)\cdot(By)$, and $Bx\in W^\perp$ if and only if $x$ is in the radical of $G|_{\mathbf 1^\perp}$; so the radical is the preimage of $Y$ under $\mathbf 1^\perp\to W$, which gives the first statement. Since $V$ is non-degenerate, $Y^\perp=W+W^\perp$; the images of $W$ and $W^\perp$ in $Y^\perp/Y$ meet in $0$ and are orthogonal, so $Y^\perp/Y=N\perp P$ is non-degenerate. As $Y$ is totally isotropic, $V\cong H^k\perp Y^\perp/Y$ with $H$ the hyperbolic plane, of discriminant $-1$ \cite[Ch.~IV]{Ser73}. Comparing discriminants and dimensions with $V\cong I_{27}$ gives the two identities. $W$ is coisotropic if and only if $W^\perp=Y$, i.e.\ $P=0$; then $k=(27-r)/2$.
+\end{proof}
+
+\begin{corollary}\label{o5W19}
+If $r=13$, then $W$ is not coisotropic, and $\dim B(\mathbf 1^\perp)\le19$.
+\end{corollary}
+\begin{proof}
+If $W$ were coisotropic, $\operatorname{disc}N=(-1)^7=-1$ by Lemma~\ref{o5cois}, contrary to Proposition~\ref{o5mod3}. So $P\ne0$; $\dim P=14-2k$ is even, so $\dim P\ge2$, $k\le6$ and $\dim W=k+13\le19$.
+\end{proof}
+
+An \emph{automorphism} of $B$ is a pair of permutation matrices $(P_\tau,Q_\tau)$ with $P_\tau B=BQ_\tau$; $P_\tau$ permutes the orbits of free points (the rows) and $Q_\tau$ those of exterior lines (the columns).
+
+\begin{theorem}\label{o5sym}
+Suppose that $B$ has an automorphism $(P_\tau,Q_\tau)$ such that $P_\tau$ has order $9$ and three cycles of length $9$, or order $27$ and one cycle. If $r$ is odd, and $r>9$ in the first case, then $W$ is coisotropic and $\operatorname{disc}N=(-1)^{(27-r)/2}$. In particular $r\ne13$.
+\end{theorem}
+\begin{proof}
+Write $\tau$ for the isometry $P_\tau$ of $V$ and $\nu=\tau-1$. Since $Q_\tau$ preserves $\mathbf 1^\perp$, $\tau W=W$, so $W^\perp,Y,Y^\perp$ are $\tau$-invariant and $\tau$ acts on $N$ and $P$, isometrically. In characteristic $3$, $\nu^9=\tau^9-1$, and a cycle of length $9$ (resp.\ $27$) of $P_\tau$ spans a cyclic module $\mathbb F_3[t]/(t-1)^9$ (resp.\ $(t-1)^{27}$), i.e.\ one Jordan block of $\nu$. For a $\tau$-invariant subquotient $M$ of $V$ let $c(M)=\dim\ker(\nu|_M)=\dim M/\nu M$, the number of Jordan blocks. A submodule has $\ker\nu$ inside that of $V$ and a quotient has $M/\nu M$ a quotient of that of $V$, so $c(M)\le c(V)$ ($=3$, resp.\ $1$), and all blocks have length at most $9$ (resp.\ $27$). As $Y^\perp/Y=N\oplus P$ as $\tau$-modules, $c(N)+c(P)\le c(V)$.
+
+We claim that a unipotent isometry $\tau$ of a non-degenerate space $N$ of odd dimension over $\mathbb F_3$ does not have exactly two Jordan blocks. The adjoint of $\nu$ is $\nu^*=\tau^{-1}-1=-\tau^{-1}\nu$. Let $a$ be the largest block length; then $\nu^a=0$ and $\tau^{-1}\nu^{a-1}=\nu^{a-1}$, so $\beta(x,y)=(x,\nu^{a-1}y)$ satisfies $\beta(y,x)=(x,(\nu^*)^{a-1}y)=(-1)^{a-1}\beta(x,y)$, and $\beta$ induces a non-degenerate form on $N/\ker\nu^{a-1}$, whose dimension is the number of blocks of length $a$. Suppose there are two blocks, of lengths $a>b$ ($a\ne b$ as $a+b$ is odd); then $\dim N/\ker\nu^{a-1}=1$. If $a$ is even, $\beta$ is a non-degenerate alternating form in dimension $1$, impossible. If $a$ is odd, take $x$ with $\beta(x,x)\ne0$ and $U=\langle x,\nu x,\dots,\nu^{a-1}x\rangle$. Then $(\nu^ix,\nu^jx)=(-1)^i(x,\tau^{-i}\nu^{i+j}x)$ is $0$ for $i+j\ge a$ and $(-1)^i\beta(x,x)\ne0$ for $i+j=a-1$, so $U$ is non-degenerate of dimension $a$, $\tau$-invariant, with one block. Then $N=U\perp U^\perp$, and $U^\perp$ is non-degenerate, $\tau$-invariant, with one block, of even length $b$: impossible by the case just treated.
+
+Now let $r=\dim N$ be odd. In the first case, $r>9$ gives $c(N)\ge2$, the claim gives $c(N)\ne2$, so $c(N)=3$ and $c(P)=0$. In the second case $N\ne0$ gives $c(N)\ge1$ and $c(P)=0$. A non-zero module has $c\ge1$, so $P=0$, $W$ is coisotropic, and Lemma~\ref{o5cois} applies. For $r=13$ this gives $\operatorname{disc}N=-1$, contrary to Proposition~\ref{o5mod3}.
+\end{proof}
+The claim is a special case of the fact that, in odd characteristic, the Jordan blocks of even length of a unipotent element of an orthogonal group occur with even multiplicity \cite[Ch.~3]{LS12}. The hypothesis is on the rows of $B$, the side on which $W$ lies; $Q_\tau$ is arbitrary. Dually, for $BB^\top$ it is on the columns. It is needed: for random $B$ with $\mathbb Z_9$-symmetry whose row cycles have lengths $9,9,3,3,3$, none of the $73$ examples with odd $r>9$ had $W$ coisotropic (computer check).
+
+\begin{remark}\label{rem:o5sym}
+Theorem~\ref{o5sym} excludes the following matrices found in our searches (computer checks; ranks and discriminants each computed by at least two programs, by different methods). (i) Matrices $B$ for which $\Gamma_1$ is a single cycle (of length $54$) and which are invariant under a $\mathbb Z_9$ acting with three cycles of length $9$ on rows and on columns: up to dihedral symmetry, $29$ classes satisfy (F3), $\delta\le5$ on both sides, $Q\preceq18I$ (proof of Proposition~\ref{o5spec}) and $r\le13$ on both sides; $28$ of them have $r=13$ and $\operatorname{disc}=-1$ on both sides, and are excluded by Proposition~\ref{o5mod3}, as Theorem~\ref{o5sym} explains. (ii) Group matrices $B_{xe}=b(x^{-1}e)$ over $\mathbb Z_9\rtimes\mathbb Z_3$, with $\tau$ the left translation by an element of order $9$: of the four classes passing the conditions of our search, one has $r=13$ and $\operatorname{disc}=-1$ on both sides. The remaining classes have $r\in\{8,10,12\}$ and are not excluded. For general $B$, Theorem~\ref{o5sym} does not apply and Corollary~\ref{o5W19} is only a necessary condition: in random samples of $B$ with (F3) and odd $r$ (for instance $r=23$), $W$ fails to be coisotropic in about $3$--$6\%$ of the cases. So these results do not exclude a collineation of order $5$.
+\end{remark}
+
 
 \section{Collineations of order $3$}\label{sec:o3}
 
@@ -1355,6 +1399,8 @@ In $PG(2,4)$ with $C_5$ and $PG(2,16)$ with $C_{17}$, $2$ is a multiplier. Witho
 \bibitem{GOON} O.\,W. Gnilke, P. \'O Cath\'ain, O. Olmez and G. Nu\~nez Ponasso, Invariants of quadratic forms and applications in design theory, preprint, arXiv:2308.06008.
 \bibitem{HW26} Z. He and J. Wu, Nonexistence results and constructions for signed difference sets, preprint, arXiv:2608.22936, 2026.
 \bibitem{Lan35} W. Landherr, \"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper, \emph{Abh.\ Math.\ Sem.\ Univ.\ Hamburg} 11 (1935) 245--248.
+\bibitem{Ser73} J.-P. Serre, \emph{A Course in Arithmetic}, Graduate Texts in Mathematics 7, Springer, 1973.
+\bibitem{LS12} M.\,W. Liebeck and G.\,M. Seitz, \emph{Unipotent and Nilpotent Classes in Simple Algebraic Groups and Lie Algebras}, Mathematical Surveys and Monographs 180, American Mathematical Society, 2012.
 \bibitem{Ser79} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979.
 \bibitem{Moo} G.\,E. Moorhouse, \emph{Incidence Geometry}, lecture notes, University of Wyoming, \url{http://ericmoorhouse.org/handouts/Incidence_Geometry.pdf}.
 \bibitem{PS75} V. Pless and N.\,J.\,A. Sloane, On the classification and enumeration of self-dual codes, \emph{J.\ Combin.\ Theory Ser.\ A} 18 (1975) 313--335.
