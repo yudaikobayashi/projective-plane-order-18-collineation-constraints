@@ -743,6 +743,10 @@ The bound $c_2\le195$ excludes $3$ of the $32$ possibilities in (F3).
 
 So a collineation of order $5$ exists only if there is a set of $27$ ternary words of length $13$ with (F1)--(F4); we have not been able to decide whether one exists. For a plane of order $12$ and a collineation of order $5$ fixing a Fano subplane, a case excluded by Janko and van Trung \cite{JvT82}, the same derivation gives $16$ binary words of length $7$ with each symbol $8$ times per coordinate and (F2)--(F4) unchanged (with the same $32$ possibilities). There is no such set: SAT encodings written independently by two programs (\texttt{code/order5/impl1}, \texttt{impl2}) are unsatisfiable (CaDiCaL, under a minute), and the DRAT proofs were verified with drat-trim \cite{WHH14}. Controls: dropping (F4), or the restriction to the $32$ possibilities, gives satisfiable instances, whose solutions were decoded and checked directly. For order $18$ the corresponding SAT encoding (\texttt{fsat2.py}), also with the conditions of Proposition~\ref{o5spec}, did not finish, nor did column-by-column generation or a two-stage search over the pair tables of (F4).
 
+\begin{remark}\label{rem:Frelax}
+The set $F$, with $B$, is a relaxation of the plane: for each orbit of exterior lines it records only which $\sigma$-orbit on each line of $\pi_0$ is met, and how many points of each orbit of free points lie on a line, but not which points. This forgets the $\mathbb Z_5$-phase, i.e.\ the exponents $i$ in $e\cap L=\sigma^iy_L$ relative to fixed base points $y_L$, and the corresponding exponents for free points. So the non-existence of a set $F$ with (F1)--(F4) would exclude $\sigma$, but such a set might exist even if $\sigma$ does not; whether it exists is open. If it exists, the phase information has to be used.
+\end{remark}
+
 \begin{remark}\label{rem:Q}
 For every one of the $32$ possibilities in (F3) one has $c_4(\mathcal E)\le2$ and $c_5(\mathcal E)\ge14$, where $c_k(\mathcal E)=\#\{\mathcal E'\ne\mathcal E:a(\mathcal E,\mathcal E')=k\}$. These two pairwise conditions, together with (F1), $a\le5$ and (F4), do not suffice: there is a set of $27$ words in $\{0,1,2\}^{13}$ with (F1), $a\le5$ and (F4) in which every word has $(c_0,\dots,c_5)=(0,2,6,0,0,18)$, so $c_4=0$, $c_5=18$ and $c_2=186\le195$ (found by a SAT search imposing an automorphism of order $3$, and checked directly; \texttt{code/order5/conjQ}). Its distances $\delta=5-a$ include six values $3$, whereas (F3) allows at most two (a contribution $3$ needs one of the two contributions $1$). So an exclusion of $F$ has to use the exact distributions of (F3), not only the bounds on $c_4$ and $c_5$.
 \end{remark}
@@ -857,7 +861,7 @@ As $\tau$ has no fixed points, $|S|=7a$. Counting points of $S$ on the $19$ line
 In the extended binary code of $\Pi$ (self-dual of length $344$, as $n\equiv2\pmod4$ \cite[Ch.~6]{AK92}), the words fixed by $\tau$, projected to the $49$ orbits and the parity coordinate, form a self-dual binary code of length $50$ and dimension $25$. All the properties of this code and of the Huffman decomposition that we could derive follow from the integral group-ring equations; Proposition~\ref{prop:odd7} is the only additional constraint we found, and it does not lead to a contradiction.
 
 \subsection{Twins}\label{sec:lim:twins}
-By a \emph{twin} of one of the three cases we mean a known plane of some order $n'$ with a collineation of prime order $p'$ that shares part of the arithmetic data of the case $(n,p)=(18,p)$: congruences of $n$, the orders of $2$ and $3$ modulo $p$, $v_3(n)$, the type of the fixed structure. An argument that uses only data shared by a twin cannot exclude the case, because the twin exists. The fixed structures in the following table were computed directly in $PG(2,q)$, except for $PG(2,361)$, where they follow from the Singer cycle.
+By a \emph{twin} of one of the three cases we mean a known plane of some order $n'$ with a collineation of prime order $p'$ that shares part of the arithmetic data of the case $(n,p)=(18,p)$: congruences of $n$, the orders of $2$ and $3$ modulo $p$, $v_3(n)$, the type of the fixed structure. An argument that uses only data shared by a twin cannot exclude the case, because the twin exists. Everything in this subsection is heuristic: no twin shares all the data, and we do not claim that the twins rule out any particular argument. The fixed structures in the following table were computed directly in $PG(2,q)$, except for $PG(2,361)$, where they follow from the Singer cycle.
 
 \medskip
 \noindent\begin{tabular}{@{}p{0.08\textwidth}p{0.3\textwidth}p{0.56\textwidth}@{}}
@@ -874,6 +878,33 @@ $p=5$ & $PG(2,243)$, $x\mapsto x^3$ & fixes $PG(2,3)$, other orbits of length $5
 \end{tabular}
 \medskip
 
+The next table compares the numerical data that enter dimension-dependent arguments, such as those via quadratic or Hermitian forms (Proposition~\ref{prop:rat}), where the dimensions $t-1$ and $m$ and their residues modulo $4$ or $8$ can matter. Here $f$, $m$, $t=f+m$ are as at the beginning of this section, for the twin's plane and collineation; the first row of each block is the case $n=18$.
+
+\medskip
+\noindent\begin{tabular}{@{}lrrrrrrrrr@{}}
+case / twin & $n'$ & $p'$ & $f$ & $m$ & $t$ & $t\bmod8$ & $m\bmod8$ & $n'\bmod4$ & $v_3(n')$\\\hline
+$p=19$ & $18$ & $19$ & $1$ & $18$ & $19$ & $3$ & $2$ & $2$ & $2$\\
+$PG(2,2)$, $C_3$ & $2$ & $3$ & $1$ & $2$ & $3$ & $3$ & $2$ & $2$ & $0$\\
+$PG(2,4)$, $C_5$ & $4$ & $5$ & $1$ & $4$ & $5$ & $5$ & $4$ & $0$ & $0$\\
+$PG(2,9)$, $C_5$ & $9$ & $5$ & $1$ & $18$ & $19$ & $3$ & $2$ & $1$ & $2$\\\hline
+$p=7$ & $18$ & $7$ & $0$ & $49$ & $49$ & $1$ & $1$ & $2$ & $2$\\
+$PG(2,2)$, Singer & $2$ & $7$ & $0$ & $1$ & $1$ & $1$ & $1$ & $2$ & $0$\\
+$PG(2,9)$, $C_7$ & $9$ & $7$ & $0$ & $13$ & $13$ & $5$ & $5$ & $1$ & $2$\\
+$PG(2,361)$, $C_7$ & $361$ & $7$ & $0$ & $18669$ & $18669$ & $5$ & $5$ & $1$ & $0$\\\hline
+$p=5$ & $18$ & $5$ & $13$ & $66$ & $79$ & $7$ & $2$ & $2$ & $2$\\
+$PG(2,243)$, $x\mapsto x^3$ & $243$ & $5$ & $13$ & $11856$ & $11869$ & $5$ & $0$ & $3$ & $5$\\
+$PG(2,32)$, $x\mapsto x^2$ & $32$ & $5$ & $7$ & $210$ & $217$ & $1$ & $2$ & $0$ & $0$\\
+$PG(2,8)$, $x\mapsto x^2$ & $8$ & $3$ & $7$ & $22$ & $29$ & $5$ & $6$ & $0$ & $0$\\
+\end{tabular}
+\medskip
+
+So, case by case:
+\begin{itemize}
+\item $p=19$. $PG(2,9)$ with $C_5$ has exactly the same $(f,m,t)=(1,18,19)$ and $v_3(n')=2$, but $n'$ is odd, $p'\ne n'+1$ and $\sigma$ is not regular on $\ell$. $PG(2,2)$ with $C_3$ agrees with $n=18$ in $t$ and $m$ modulo $8$, in $n\bmod16$ and in the shape ($p'=n'+1$), but not in $v_3$. $PG(2,4)$ with $C_5$ shares the shape but differs in $t$ and $m$ modulo $4$ and in $n\bmod4$.
+\item $p=7$. Only $PG(2,2)$ agrees in $m=t$ modulo $8$ and in $n\bmod4$; it differs in $v_3$ and has $v=7$ instead of $7^3$. $PG(2,9)$ and $PG(2,361)$ agree with $m=t=49$ only modulo $4$, not modulo $8$, and have $n'$ odd; $PG(2,361)$ shares the $7$-adic data, $PG(2,9)$ the $3$-adic data $v_3(n')=2$.
+\item $p=5$. No twin in the table has $t\equiv3\pmod4$ (all have $t\equiv1$), and none has $n'\equiv2\pmod4$. $PG(2,32)$ agrees in $m\bmod8$, $PG(2,8)$ only in $m\bmod4$, and $PG(2,243)$ in $f=13$ and $9\mid n'$ but not in $m\bmod4$. So these twins do not speak against an argument for $p=5$ whose content depends on $t$ modulo $4$ or $8$, or on $n\equiv2\pmod4$.
+\end{itemize}
+
 \begin{remark}\label{rem:twins}
 The twins indicate which kinds of argument cannot work.
 \begin{enumerate}[label=(\roman*)]
@@ -881,7 +912,7 @@ The twins indicate which kinds of argument cannot work.
 \item $p=7$. Arguments using $2$-adic data alone ($PG(2,2)$), $3$-adic data alone ($PG(2,9)$), $7$-adic data ($PG(2,361)$) or the character equations ($X=3\alpha I_{49}$) do not exclude $\tau$. What is left is to use $2$ and $3$ simultaneously ($18$ is not a prime power), or size. Lemma~\ref{lem:R343} is an argument of the second kind, but it needs a regular group.
 \item $p=5$. Parity ($PG(2,32)$), $3$-adic information modulo $9$ together with a fixed $PG(2,3)$ ($PG(2,243)$), and the rational conditions (Proposition~\ref{prop:rat}) do not exclude $\sigma$. There is no twin with $n\equiv2\pmod4$ (the only prime power $\equiv2\pmod 4$ is $2$, and $PG(2,2)$ has no collineation of order $5$), nor one with $v_3(n)=2$ and a collineation of order $5$ fixing a subplane of order $3$ (this needs $n\equiv3\pmod5$, counting the non-fixed points on a line of the subplane, while the only prime power with $v_3=2$ is $9$). A size argument using only $m^2<n\le2m^2$ (with $m=3$ the order of the fixed subplane) is defeated by $PG(2,8)$: there the analogue of the set $F$ of Proposition~\ref{o5F} consists of $8$ words of length $7$ agreeing pairwise in exactly $3=p$ coordinates, and the analogue of $B$ is twice a permutation matrix. An argument for $n=18$ must therefore use $p\ge5$, for instance the entries $1$ of $B$ in (F3), which do not occur for $n=8$. (The exclusion for order $12$ in Section~\ref{sec:partial} lies outside this range, as $12>2\cdot2^2$.)
 \end{enumerate}
-This is a heuristic, not a theorem: each twin shares only part of the data, and to turn \lq\lq an argument of this kind cannot work'' into a statement one would have to say precisely which data an argument uses.
+This is a heuristic, not a theorem: each twin shares only part of the data (see the second table), and to turn \lq\lq an argument of this kind cannot work'' into a statement one would have to say precisely which data an argument uses.
 \end{remark}
 
 We have not found this kind of cross-parameter comparison in the literature. The closest statements we know concern relaxations or invariants within one set of parameters. He and Wu \cite[\S1]{HW26} note that difference sets and signed difference sets (coefficients in $\{0,\pm1\}$) satisfy the same group-ring identity, so that a non-existence result for signed difference sets implies one for difference sets but not conversely, and that their obstruction from the self-conjugate-prime method uses only the character equations and does not distinguish the positive and negative supports. Gnilke et al.\ \cite[\S4]{GOON} derive the Bruck--Ryser--Chowla conditions from the local invariants of quadratic forms and note that the test is inconclusive when all local invariants equal $1$; by the Hasse--Minkowski theorem this is exactly the case in which a rational solution exists. Moorhouse \cite{Moo} remarks that the $p$-rank of a plane for a prime $p$ not dividing its order is determined by the order alone, and that the Hughes plane and the Hall plane of order $9$ have the same $p$-ranks; there the point is that an invariant shared with another existing plane cannot distinguish the two.
