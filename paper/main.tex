@@ -13,7 +13,7 @@
 \date{Draft, 7 December 2026. Not peer reviewed.}
 \begin{document}
 \begin{abstract}
-Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^3$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; a counting argument modulo $4$ for groups of order $27$ fixing a flag, which excludes groups of order $81$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs. A final section records partial results on the open cases: exclusions for groups of order $27$, the non-existence of hyperovals invariant under a collineation of order $19$, and a reduction of collineations of order $5$ to a problem on ternary codes.
+Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^3$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; a counting argument modulo $4$ for groups of order $27$ fixing a flag, which excludes groups of order $81$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs. A final section records partial results on the open cases: exclusions for groups of order $27$, the non-existence of hyperovals invariant under a collineation of order $19$, and a reduction of collineations of order $5$ to a problem on ternary codes. A last section records why arithmetic methods (rational, character, $p$-adic and code-theoretic conditions) do not exclude collineations of orders $5$, $7$, $19$: their conditions are satisfiable, and known planes of other orders share the relevant arithmetic data.
 \end{abstract}
 \maketitle
 
@@ -31,7 +31,7 @@ Let $\Pi$ be a projective plane of order $18$. Then $\mathrm{Aut}\,\Pi$ is one o
 In particular every collineation of $\Pi$ has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$.
 \end{theorem}
 
-The computer-assisted inputs are: the exclusion of collineations of order $17$ \cite{K17}; Propositions~\ref{o49}, \ref{o57} and~\ref{o21}, proved in \cite{SW}; Proposition~\ref{c5mix}; the enumeration of admissible groups used in Theorem~\ref{s34} and in step~(d) of Proposition~\ref{noF2}; and Theorem~\ref{no27}. Everything else is proved by hand. Code and data are in \cite{SW}. Section~\ref{sec:partial} contains further results, not used for Theorem~\ref{main}; their code is in the directory \texttt{code/} of the repository of this paper.
+The computer-assisted inputs are: the exclusion of collineations of order $17$ \cite{K17}; Propositions~\ref{o49}, \ref{o57} and~\ref{o21}, proved in \cite{SW}; Proposition~\ref{c5mix}; the enumeration of admissible groups used in Theorem~\ref{s34} and in step~(d) of Proposition~\ref{noF2}; and Theorem~\ref{no27}. Everything else is proved by hand. Code and data are in \cite{SW}. Section~\ref{sec:partial} contains further results, not used for Theorem~\ref{main}; their code is in the directory \texttt{code/} of the repository of this paper. Section~\ref{sec:limits} records the limits of arithmetic methods for the remaining collineations of prime order.
 
 \emph{Open cases.} To show that $\mathrm{Aut}\,\Pi$ is a $3$-group, it remains to exclude single collineations of orders $5$, $7$ and $19$, the group $C_{15}$ (its element of order $3$ is an elation or fixes exactly one point; both are open) and $C_7\rtimes C_3$ (one type remains). Among $3$-elements, three types of elements of order $9$ remain (Section~\ref{sec9}), and groups of order $27$ are not excluded. Partial results on these cases are in Section~\ref{sec:partial}.
 
@@ -744,6 +744,139 @@ The bound $c_2\le195$ excludes $3$ of the $32$ possibilities in (F3).
 So a collineation of order $5$ exists only if there is a set of $27$ ternary words of length $13$ with (F1)--(F4); we have not been able to decide whether one exists. For a plane of order $12$ and a collineation of order $5$ fixing a Fano subplane, a case excluded by Janko and van Trung \cite{JvT82}, the same derivation gives $16$ binary words of length $7$ with each symbol $8$ times per coordinate and (F2)--(F4) unchanged (with the same $32$ possibilities). There is no such set: SAT encodings written independently by two programs (\texttt{code/order5/impl1}, \texttt{impl2}) are unsatisfiable (CaDiCaL, under a minute), and the DRAT proofs were verified with drat-trim \cite{WHH14}. Controls: dropping (F4), or the restriction to the $32$ possibilities, gives satisfiable instances, whose solutions were decoded and checked directly. For order $18$ the corresponding SAT encoding (\texttt{fsat2.py}), also with the conditions of Proposition~\ref{o5spec}, did not finish, nor did column-by-column generation or a two-stage search over the pair tables of (F4).
 
 
+\section{Limits of arithmetic methods}\label{sec:limits}
+For the single collineations of prime order $5$, $7$ and $19$ we tried the usual arithmetic tools: rational (Hasse--Minkowski) conditions, characters and group rings, Smith forms over the $2$-adic and $3$-adic integers, binary and ternary codes, and multipliers. None of them excludes any of the three cases. This section records what can be proved (Section~\ref{sec:lim:prop}), an observation that explains part of the failure (Section~\ref{sec:lim:twins}), and a reformulation of the case of order $19$ (Section~\ref{sec:lim:19}). Nothing here is used elsewhere in the paper. The remarks are heuristic and are not stated as theorems. The proofs in Section~\ref{sec:lim:prop} were re-derived independently by a separate agent. The computations mentioned in Sections~\ref{sec:lim:twins} and~\ref{sec:lim:19} were made with short scripts that are not part of the repository.
+
+Throughout, $\sigma$ is a collineation of prime order $p$ with $f$ fixed points (and $f$ fixed lines) and $m$ orbits of length $p$ on points (and on lines), $v=n^2+n+1=f+mp$ and $t=f+m$. For $n=18$, Proposition~\ref{prop:fixed} gives $(p,f,m,t)=(5,13,66,79)$, $(7,0,49,49)$ and $(19,1,18,19)$.
+
+\subsection{Conditions that are satisfied}\label{sec:lim:prop}
+Fix a bijection between points and lines that maps each $\sigma$-orbit onto a $\sigma$-orbit of the same length and commutes with $\sigma$, and let $\Sigma$ be the permutation matrix of $\sigma$. The incidence matrix $N$ (rows indexed by points, columns by lines) of a plane admitting $\sigma$ then satisfies $\Sigma N=N\Sigma$ and $NN^\top=nI+J$.
+
+\begin{proposition}\label{prop:rat}
+Let $p$ be odd, $D=\mathrm{diag}(1^f,p^m)$ and $w=(1^f,p^m)^\top$. There is a rational matrix $N$ with $\Sigma N=N\Sigma$ and $NN^\top=nI+J$ if and only if
+\begin{enumerate}[label=(e\arabic*),start=0]
+\item the quadratic forms $D$ and $nD+ww^\top$ are equivalent over $\mathbb Q$; and
+\item the Hermitian forms $I_m$ and $nI_m$ over $\mathbb Q(\zeta_p)/\mathbb Q(\zeta_p+\zeta_p^{-1})$ are equivalent.
+\end{enumerate}
+If $t$ is even, \textup{(e0)} holds if and only if $n$ is a square; if $t$ is odd, \textup{(e0)} holds if and only if the Hilbert symbol $\bigl(n,(-1)^{(t-1)/2}p^mv\bigr)_q=1$ for every prime $q$. If $m$ is even, \textup{(e1)} holds; if $m$ is odd, \textup{(e1)} holds if and only if $v_q(n)$ is even for every prime $q\ne p$ such that $-1$ is a power of $q$ modulo $p$. For $n=18$ and $p=5,7,19$ both conditions hold.
+\end{proposition}
+\begin{proof}
+$NN^\top=nI+J$ says that $N^\top$ is an isometry from $(\mathbb Q^v,nI+J)$ to $(\mathbb Q^v,I)$, and $\Sigma N=N\Sigma$ says that it is $\sigma$-equivariant; conversely every equivariant isometry gives such an $N$. Both forms are $\sigma$-invariant, so an equivariant isometry exists if and only if the isotypic components are isometric. The fixed space has as basis the indicator vectors of the orbits; on it the two forms have Gram matrices $D$ and $nD+ww^\top$, which gives (e0). The complement $V'$ consists of vectors with coordinate sum $0$ on each orbit; there $J$ vanishes, so the forms are $I$ and $nI$. $V'$ is a vector space of dimension $m$ over $K=\mathbb Q(\zeta_p)$, with $\sigma$ acting as $\zeta_p$, and $\sigma$-invariant symmetric bilinear forms on $V'$ correspond, via the trace, to Hermitian forms over $K/K^+$. Equivariant isometries are $K$-linear isometries of these Hermitian forms, which gives (e1).
+
+(e0): Let $e$ be the all-one vector, so that $De=w$. For $y\in U=\ker w^\top$, $e^\top Dy=0$ and $e^\top(nD+ww^\top)y=(n+v)w^\top y=0$, while $e^\top De=v$ and $e^\top(nD+ww^\top)e=v(n+v)=v(n+1)^2$. So $D\cong\langle v\rangle\perp D|_U$ and $nD+ww^\top\cong\langle v\rangle\perp nD|_U$, and by Witt cancellation (e0) is equivalent to $D|_U\cong nD|_U$. Let $r=t-1=\dim U$ and $d\equiv p^mv$ the discriminant of $D|_U$ modulo squares. If $r$ is odd, comparing discriminants shows that $n$ must be a square, and then the forms are equivalent. If $r$ is even, the discriminants agree and the Hasse invariants differ by $(n,-1)^{r(r-1)/2}(n,d)^{r-1}=(n,(-1)^{r/2}d)$.
+
+(e1): By Landherr's theorem \cite{Lan35}, Hermitian forms over $K/K^+$ are classified by dimension, discriminant in $K^{+\times}/N(K^\times)$ and the signatures at the real places. The signatures agree as $n>0$, and the discriminants differ by $n^m$. For $m$ even this is a norm. For $m$ odd we need $n\in N(K^\times)$. By the Hasse norm theorem it suffices that $n$ be a local norm everywhere: at primes of $K^+$ split in $K$ this is automatic, at primes over $q\ne p$ inert in $K$ (exactly those with $-1\in\langle q\rangle\le(\mathbb Z/p)^\times$) it means that $v_q(n)$ is even, and at the unique prime over $p$ it then follows from the product formula.
+
+For $n=18\equiv2$ and $v=343\equiv7$ modulo squares: for $p=5$ and $p=19$, $t$ is odd, $(-1)^{(t-1)/2}p^mv\equiv-7$, and $(2,-7)_q=1$ for all $q$ ($-7\equiv1\pmod 8$ is a square in $\mathbb Q_2$, and $(2/7)=1$); $m$ is even. For $p=7$, $p^mv=7^{52}$ is a square, so (e0) holds; $m=49$ is odd, and $2$ has order $3$ modulo $7$, so $-1\notin\langle2\rangle$, while $v_3(18)=2$ is even. Explicitly, $18=N(3\alpha)$ with $\alpha=1+\zeta_7+\zeta_7^2+\zeta_7^4=(1+\sqrt{-7})/2$.
+\end{proof}
+This is a complete form of Hughes' rational conditions \cite{HugTAMS}. For instance, for $p=3$ and $f=4$ (so $t=117$) the symbol is $(2,21)_3=-1$, which is the case excluded by Hughes' condition in the proof of Lemma~\ref{coll}. That the rational conditions characterise exactly the existence of a rational solution is the familiar limitation of the Bruck--Ryser--Chowla theorem; see Gnilke, \'O Cath\'ain, Olmez and Nu\~nez Ponasso \cite[\S4]{GOON}.
+
+Applying a non-trivial character $\chi$ of $\langle\sigma\rangle$ to Hughes' group-ring incidence matrix \cite{Hug57} gives $X\in M_m(\mathbb Z[\zeta_p])$ with $XX^*=nI$; the fixed points and fixed lines contribute only multiples of $\sum_{g}g$, which $\chi$ kills.
+
+\begin{proposition}\label{prop:char}
+Let $n=18$, $p\in\{5,7,19\}$, $m=66,49,18$ respectively, and $R=\mathbb Z_3[\zeta_p]$.
+\begin{enumerate}[label=(\alph*)]
+\item $3$ is a primitive root modulo $p$, so $R$ is a discrete valuation ring with uniformizer $3$. Every $X\in M_m(R)$ with $XX^*=18I$ has elementary divisors $1^a\,3^{m-2a}\,9^a$ for some $a$.
+\item For every $0\le a\le\lfloor m/2\rfloor$ there is $X\in M_m(\mathbb Z[\zeta_p])$ with $XX^*=18I$ and elementary divisors $1^a\,3^{m-2a}\,9^a$ over $R$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $9X^{-1}=X^*/2$ has entries in $R$, so the exponents $e_i$ of the elementary divisors of $X$ are at most $2$, and those of $9X^{-1}$ are $2-e_i$. Complex conjugation is an automorphism of $R$ fixing $3$, so $X^*$ has the same elementary divisors as $X$. Hence $\{e_i\}=\{2-e_i\}$ as multisets.
+
+(b) Use block diagonal matrices with blocks $3\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ (type $3^2$), $\begin{pmatrix}x&y\\-\bar y&\bar x\end{pmatrix}$ with $x\bar x+y\bar y=18$ and $x\in R^\times$ (type $1\cdot9$: the determinant is $18$ and an entry is a unit), and, for $p=7$, the $1\times1$ block $3\alpha$ with $\alpha$ as above (type $3$). Suitable $x,y$: for $p=7$, $x=4$, $y=\alpha$; for $p=19$, $x=1$, $y=3+\omega$ with $\omega=(1+\sqrt{-19})/2$, $y\bar y=17$; for $p=5$, $x=-2-2\zeta-2\zeta^2-\zeta^3$, $y=-2-2\zeta+2\zeta^2-\zeta^3$ ($\zeta=\zeta_5$; $x\not\equiv0\pmod3$). For $p=5,19$ take $a$ blocks of the second kind and $m/2-a$ of the first; for $p=7$, $a$ blocks of the second kind and $49-2a$ blocks $3\alpha$.
+\end{proof}
+So the character-level equations have solutions of every $3$-adic type allowed by (a); for $p=7$ the scalar matrix $3\alpha I_{49}$ is one. For $p=19$ the trivial component also has integral solutions: matrices $K$ as in Section~\ref{sec:partial} exist. What the arithmetic does not see is that the entries of the group-ring matrix are sums of \emph{distinct} group elements.
+
+\begin{proposition}\label{prop:nosub19}
+Let $\sigma$ have order $19$, in the notation of Section~\ref{sec:partial}. Then $\Pi$ has no $\sigma$-invariant proper subplane, and every entry of $K$ is at most $4$.
+\end{proposition}
+\begin{proof}
+An invariant subplane $\pi_0$ of order $k\ge2$ has $k\le3$ by \ref{R:Bruck}, so $7$ or $13$ points. As $P$ is the only fixed point of $\sigma$, $\sigma$ acts non-trivially on $\pi_0$, hence with orbits of length $19$ and at most one fixed point, and $|\pi_0|\equiv0$ or $1\pmod{19}$, which fails for $7$ and $13$. If $K_{kj}=a$, each of the $19$ lines of $L_j$ contains $\binom a2$ pairs of points of $O_k$, and these pairs are distinct; so $19\binom a2\le\binom{19}2=171$, i.e.\ $a\le4$.
+\end{proof}
+For order $12$ and a collineation of order $13=12+1$, an invariant subplane of order $3$ is possible ($13$ points form one orbit), and this case is part of the treatment of Janko and van Trung; for order $18$ it does not occur.
+
+For a finite group $H$ write $\hat H=\sum_{h\in H}h$ and $D^{(-1)}=\sum d_hh^{-1}$ for $D=\sum d_hh\in\mathbb Z[H]$.
+
+\begin{lemma}\label{lem:R343}
+For no group $H$ of order $343$ is there $D\in\mathbb Z[H]$ \textup{(}negative coefficients allowed\textup{)} with $DD^{(-1)}=18+\hat H$.
+\end{lemma}
+\begin{proof}
+Let $Q=H/H'$. If $H/\Phi(H)$ is cyclic, $H$ is cyclic and $Q=H$; otherwise $|Q|\ge|H/\Phi(H)|\ge49$, since $H'\le\Phi(H)$. The image $\bar D\in\mathbb Z[Q]$ satisfies $\bar D\bar D^{(-1)}=18+(343/|Q|)\hat Q$. As $3$ is a primitive root modulo $343$ (its order is $294$), $3$ is inert in $\mathbb Q(\zeta_{7^k})$ for $k\le3$. For a non-trivial character $\chi$ of $Q$, $\chi(\bar D)\overline{\chi(\bar D)}=18$, and the prime $3$ is fixed by complex conjugation, so $3\mid\chi(\bar D)$. By Fourier inversion, $|Q|(d_g-d_{g'})=\sum_{\chi\ne1}\chi(\bar D)(\chi(g^{-1})-\chi(g'^{-1}))\in3\mathbb Z[\zeta]\cap\mathbb Z=3\mathbb Z$ for the coefficients $d_g$ of $\bar D$, so $\bar D\equiv c\hat Q\pmod 3$. The sum of squares of the coefficients is $S=18+343/|Q|\in\{25,19\}$. If $c\equiv0$, then $9\mid S$, which is false; otherwise all $|Q|\ge49$ coefficients are non-zero and $S\ge49$.
+\end{proof}
+Consequently there is no integer matrix $N$ with $NN^\top=18I+J$ that is invariant under a group of order $343$ acting regularly on the points and on the lines (such an $N$ is $H$-developed, $N_{g,h}=d_{gh^{-1}}$). In particular, an integral \lq\lq pseudo-solution'' for a collineation of order $7$ cannot be invariant under a group of order $343$ that contains it and acts regularly on points and lines; for genuine planes such groups are already excluded by Proposition~\ref{o49}. The lemma combines $3$-adic information with a size bound ($S\ge|Q|$). For a general collineation of order $7$, whose group-ring matrix is $49\times49$ over $\mathbb Z[C_7]$, we have no such argument: modulo $3$ the character-level matrix is only known to have a totally isotropic row space, not to be constant.
+
+A set $S$ of points is of \emph{odd type} if every line meets it in an odd number of points.
+\begin{proposition}\label{prop:odd7}
+Let $\tau$ be a collineation of order $7$. Every $\tau$-invariant set of odd type has at least $35$ points.
+\end{proposition}
+\begin{proof}
+As $\tau$ has no fixed points, $|S|=7a$. Counting points of $S$ on the $19$ lines through a point outside $S$ shows that $|S|$ is odd (and $343$ is odd), so $a$ is odd. A set meeting every line has at least $19$ points, so $a\ne1$. Let $a=3$. If $S$ contains a line $\ell$, then $S\setminus\ell$ consists of $2$ points and meets every line in an even number of points, which fails for a line through exactly one of them. Otherwise $S$ is a non-trivial blocking set, and by Bruen \cite{Bru70} $|S|\ge18+\sqrt{18}+1>23$. So $a\ge5$.
+\end{proof}
+In the extended binary code of $\Pi$ (self-dual of length $344$, as $n\equiv2\pmod4$ \cite[Ch.~6]{AK92}), the words fixed by $\tau$, projected to the $49$ orbits and the parity coordinate, form a self-dual binary code of length $50$ and dimension $25$. All the properties of this code and of the Huffman decomposition that we could derive follow from the integral group-ring equations; Proposition~\ref{prop:odd7} is the only additional constraint we found, and it does not lead to a contradiction.
+
+\subsection{Twins}\label{sec:lim:twins}
+By a \emph{twin} of one of the three cases we mean a known plane of some order $n'$ with a collineation of prime order $p'$ that shares part of the arithmetic data of the case $(n,p)=(18,p)$: congruences of $n$, the orders of $2$ and $3$ modulo $p$, $v_3(n)$, the type of the fixed structure. An argument that uses only data shared by a twin cannot exclude the case, because the twin exists. The fixed structures in the following table were computed directly in $PG(2,q)$, except for $PG(2,361)$, where they follow from the Singer cycle.
+
+\medskip
+\noindent\begin{tabular}{@{}p{0.08\textwidth}p{0.3\textwidth}p{0.56\textwidth}@{}}
+case & twin & shared data\\\hline
+$p=19$ & $PG(2,2)$, $C_3$ antiflag & $p=n+1$, regular on $\ell$; $n\equiv18$, $p\equiv19\pmod{16}$; $2$ a primitive root mod $p$\\
+& $PG(2,4)$, $C_5$ antiflag & $p=n+1$, regular on $\ell$; $n$ even; $2$ a primitive root mod $p$\\
+& $PG(2,9)$, $C_5$ antiflag & $v_3(n)=2$; $3$ a primitive root mod $p$; one fixed point, one fixed line, $18$ orbits of length $p$ ($\ell$ splits into two)\\\hline
+$p=7$ & $PG(2,2)$, Singer $C_7$ & $n\equiv18\pmod{16}$; $2$ of order $3$ mod $7$; $7\mid v$\\
+& $PG(2,9)$, $C_7\le$ Singer & $v_3(n)=2$; $3$ a primitive root mod $7$; $7\mid v$\\
+& $PG(2,361)$, $C_7\le$ Singer & $n\equiv18\pmod{343}$, $7^3\parallel v$\\\hline
+$p=5$ & $PG(2,243)$, $x\mapsto x^3$ & fixes $PG(2,3)$, other orbits of length $5$; $9\mid n$\\
+& $PG(2,32)$, $x\mapsto x^2$ & fixes a subplane, other orbits of length $5$; $n$ even\\
+& $PG(2,8)$, $x\mapsto x^2$ (order $3$) & fixes $PG(2,m)$, $m=2$, with $n=2m^2$ and $p=2m-1$ (for $n=18$: $m=3$, $p=5$)\\
+\end{tabular}
+\medskip
+
+\begin{remark}\label{rem:twins}
+The twins indicate which kinds of argument cannot work.
+\begin{enumerate}[label=(\roman*)]
+\item $p=19$. Arguments that use only parity, signs, binary codes or congruences modulo $16$ together with the shape of $\sigma$ (antiflag, $p=n+1$, regular on $\ell$) are satisfied by $PG(2,2)$ with $C_3$; for instance Hughes' norm condition is vacuous for $n=18$ because $m=18$ is even (Proposition~\ref{prop:rat}), and it is vacuous for this twin as well. Arguments that use only $3$-adic data and the orbit shape are satisfied by $PG(2,9)$ with $C_5$. No known plane has $3\mid n$ together with a collineation of prime order $n+1$ (if $q$ is a prime power and $q+1$ is prime, $q$ is a power of $2$). But this combination appears to have no linear $3$-adic content: since $19$ is a $3$-adic unit, $\mathbb Z_3[C_{19}]=\mathbb Z_3\times\mathbb Z_3[\zeta_{19}]$, so linear $3$-adic conditions split into the orbit-matrix component and the $\zeta$-component without any congruence linking them, and both components have solutions (Proposition~\ref{prop:char} and the matrices $K$ of Section~\ref{sec:partial}). In our attempts the regularity on $\ell$ only showed up, $3$-adically, as the condition that the entries of the $\zeta$-component in the row of $\ell$ and the column of the pencil of $P$ are units, and this could be achieved for every local solution by a unitary change of basis. What remains is the $0/1$ structure of the lift (Section~\ref{sec:lim:19}).
+\item $p=7$. Arguments using $2$-adic data alone ($PG(2,2)$), $3$-adic data alone ($PG(2,9)$), $7$-adic data ($PG(2,361)$) or the character equations ($X=3\alpha I_{49}$) do not exclude $\tau$. What is left is to use $2$ and $3$ simultaneously ($18$ is not a prime power), or size. Lemma~\ref{lem:R343} is an argument of the second kind, but it needs a regular group.
+\item $p=5$. Parity ($PG(2,32)$), $3$-adic information modulo $9$ together with a fixed $PG(2,3)$ ($PG(2,243)$), and the rational conditions (Proposition~\ref{prop:rat}) do not exclude $\sigma$. There is no twin with $n\equiv2\pmod4$ (the only prime power $\equiv2\pmod 4$ is $2$, and $PG(2,2)$ has no collineation of order $5$), nor one with $v_3(n)=2$ and a collineation of order $5$ fixing a subplane of order $3$ (this needs $n\equiv3\pmod5$, counting the non-fixed points on a line of the subplane, while the only prime power with $v_3=2$ is $9$). A size argument using only $m^2<n\le2m^2$ (with $m=3$ the order of the fixed subplane) is defeated by $PG(2,8)$: there the analogue of the set $F$ of Proposition~\ref{o5F} consists of $8$ words of length $7$ agreeing pairwise in exactly $3=p$ coordinates, and the analogue of $B$ is twice a permutation matrix. An argument for $n=18$ must therefore use $p\ge5$, for instance the entries $1$ of $B$ in (F3), which do not occur for $n=8$. (The exclusion for order $12$ in Section~\ref{sec:partial} lies outside this range, as $12>2\cdot2^2$.)
+\end{enumerate}
+This is a heuristic, not a theorem: each twin shares only part of the data, and to turn \lq\lq an argument of this kind cannot work'' into a statement one would have to say precisely which data an argument uses.
+\end{remark}
+
+We have not found this kind of cross-parameter comparison in the literature. The closest statements we know concern relaxations or invariants within one set of parameters. He and Wu \cite[\S1]{HW26} note that difference sets and signed difference sets (coefficients in $\{0,\pm1\}$) satisfy the same group-ring identity, so that a non-existence result for signed difference sets implies one for difference sets but not conversely, and that their obstruction from the self-conjugate-prime method uses only the character equations and does not distinguish the positive and negative supports. Gnilke et al.\ \cite[\S4]{GOON} derive the Bruck--Ryser--Chowla conditions from the local invariants of quadratic forms and note that the test is inconclusive when all local invariants equal $1$; by the Hasse--Minkowski theorem this is exactly the case in which a rational solution exists. Moorhouse \cite{Moo} remarks that the $p$-rank of a plane for a prime $p$ not dividing its order is determined by the order alone, and that the Hughes plane and the Hall plane of order $9$ have the same $p$-ranks; there the point is that an invariant shared with another existing plane cannot distinguish the two.
+
+\subsection{Order $19$ as a problem on permutations}\label{sec:lim:19}
+\begin{proposition}\label{prop:perm19}
+Let $n\ge2$ with $p=n+1$ prime.
+\begin{enumerate}[label=(\alph*)]
+\item A projective plane of order $n$ with a collineation $\sigma$ of order $p$ fixing a point $P$ and a line $\ell\not\ni P$ exists if and only if there are permutations $\pi_x\in\mathrm{Sym}(n-1)$, $x\in\mathbb Z_p^\times$, such that for every $\delta\in\mathbb Z_p^\times$ the $n-1$ permutations
+\[
+T_\delta=\{\pi_{x+\delta}\pi_x^{-1}:x\in\mathbb Z_p\setminus\{0,-\delta\}\}
+\]
+form a sharply transitive set: for all $k,k'$ exactly one of them maps $k$ to $k'$.
+\item In this situation, there is a collineation $\alpha$ with $\alpha\sigma\alpha^{-1}=\sigma^\mu$ ($\mu\in\mathbb Z_p^\times$) if and only if there are $\varphi,\psi\in\mathrm{Sym}(n-1)$ with $\pi_{\mu x}\psi=\varphi\pi_x$ for all $x\in\mathbb Z_p^\times$.
+\end{enumerate}
+For $n=18$ every collineation of order $19$ fixes an antiflag (Proposition~\ref{prop:fixed}), so a plane of order $18$ with a collineation of order $19$ exists if and only if there are $18$ permutations in $\mathrm{Sym}(17)$ as in \textup{(a)}.
+\end{proposition}
+\begin{proof}
+(a) A non-identity collineation fixing all points of $\ell$ is central, of order dividing $n$ or $n-1$; so $\sigma$ is regular on the $p$ points of $\ell$, and dually on the lines through $P$. A fixed point $Q\notin\ell\cup\{P\}$ would make $PQ$ a fixed line, meeting $\ell$ in a fixed point; so the other $n^2-1=(n-1)p$ points form $n-1$ orbits $O_1,\dots,O_{n-1}$ of length $p$, and dually the lines other than $\ell$ and not through $P$ form $n-1$ orbits $L_1,\dots,L_{n-1}$. Write $\ell_c=\sigma^c\ell_0$ for the points of $\ell$ and $m_c=P\ell_c$. Each $m_c$ meets each $O_k$ in exactly one point (the $p$ points of $O_k$ lie on the $p$ lines $m_c$, which $\sigma$ permutes regularly); write $(c,k)$ for this point, so that $\sigma(c,k)=(c+1,k)$. Each orbit $L_j$ contains exactly one line through $\ell_t$, say $L_{j,t}$, with $\sigma L_{j,t}=L_{j,t+1}$. For $x\ne0$, $L_{j,0}$ meets $m_x$ in a point $(x,\pi_x(j))$. The $n-1$ lines $L_{j,0}$ are the lines through $\ell_0$ other than $\ell$ and $m_0$; they partition the $n-1$ points $(x,k)$ of $m_x$, so $\pi_x$ is a permutation. Applying $\sigma^t$, $L_{j,t}$ consists of $\ell_t$ and the points $(t+x,\pi_x(j))$, $x\ne0$.
+
+Two points $(a,k)$, $(b,k')$ with $a\ne b$ are joined by exactly one line, which is some $L_{j,t}$ with $t\ne a,b$, and lies on it if and only if $\pi_{a-t}(j)=k$ and $\pi_{b-t}(j)=k'$. With $x=a-t$ and $\delta=b-a$ this says that exactly one $x\notin\{0,-\delta\}$ has $\pi_{x+\delta}\pi_x^{-1}(k)=k'$, which is the condition in (a). Conversely, given the $\pi_x$, take as points $P$, the $\ell_c$ and the $(c,k)$, and as lines $\ell$, the $m_c$ and the $L_{j,t}$ defined by these formulas. There are $v=n^2+n+1$ points and $v$ lines, each with $n+1$ points, and any two points lie on at least one line: two points of $\ell$ on $\ell$; two points of some $m_c$ (this includes $P$ with any other point) on $m_c$; $\ell_t$ and $(c,k)$ with $c\ne t$ on $L_{j,t}$ with $\pi_{c-t}(j)=k$; and $(a,k)$, $(b,k')$ with $a\ne b$ on a line $L_{j,t}$ by the condition. Since $v\binom{n+1}2=\binom v2$, any two points lie on exactly one line, so this is a projective plane of order $n$, and $(c,k)\mapsto(c+1,k)$, $\ell_c\mapsto\ell_{c+1}$ is a collineation of order $p$ fixing $P$ and $\ell$.
+
+(b) If $\alpha\sigma\alpha^{-1}=\sigma^\mu$, then $\alpha$ fixes $P$ and $\ell$ (the only fixed point and line of $\sigma^\mu$), and after composing with a power of $\sigma$ we may assume $\alpha m_0=m_0$, hence $\alpha\ell_0=\ell_0$. Then $\alpha(0,k)=(0,\varphi(k))$ and $\alpha L_{j,0}=L_{\psi(j),0}$ for permutations $\varphi,\psi$, and $\alpha(c,k)=\alpha\sigma^c(0,k)=(\mu c,\varphi(k))$. Applying $\alpha$ to $(x,\pi_x(j))\in L_{j,0}$ gives $(\mu x,\varphi\pi_x(j))\in L_{\psi(j),0}$, i.e.\ $\pi_{\mu x}\psi=\varphi\pi_x$. Conversely these formulas define such a collineation.
+\end{proof}
+We checked (a) and (b) by computer on $PG(2,2)$, $PG(2,4)$ and, with $p=9$ not prime but $\sigma$ semiregular as required in the proof, $PG(2,8)$: the sets $T_\delta$ are sharply transitive, and (b) gives all of $\mathbb Z_p^\times$ for the linear groups $C_3$, $C_5$, $C_9$. In $PG(2,4)$ and $PG(2,16)$ (computed) all $T_\delta$ are the same cyclic group of homologies with centre $P$ and axis $\ell$.
+
+\emph{Frequency-hopping form.} Put $u_k(0)=\ast$ (a blank) and $u_k(x)=\pi_x^{-1}(k)$ for $x\ne0$. Then (a) says that the $n-1$ sequences $u_k$ of length $p$ over an alphabet of $n$ symbols have Hamming correlation $\#\{x:u_k(x)=u_{k'}(x+\delta)\}$ equal to $1$ for all $(k,k',\delta)$ except $k=k'$, $\delta=0$ (for $\delta=0$, $k\ne k'$ the only agreement is the blank at $x=0$). For $n=18$ this is a family of $17$ frequency-hopping sequences of length $19$ over $18$ symbols with maximal Hamming correlation $1$. The second Peng--Fan bound \cite{PF04}, $\bigl\lceil(2INM-(I+1)Iq)/((NM-1)M)\bigr\rceil$ with $M=17$, $N=19$, $q=18$, $I=\lfloor NM/q\rfloor=17$, equals $\lceil5474/5474\rceil=1$, so the family would meet it with equality (the first bound is $\lceil5795/5796\rceil=1$). The families from $PG(2,4)$ and $PG(2,16)$ also meet it with equality, so the bound alone gives no contradiction. We have not found a construction or non-existence result for these parameters in the literature on frequency-hopping sequences.
+
+\begin{remark}\label{rem:multM}
+Call $\mu\in\mathbb Z_p^\times$ a \emph{multiplier} of $\sigma$ if there is a collineation $\alpha$ with $\alpha\sigma\alpha^{-1}=\sigma^\mu$ (Proposition~\ref{prop:perm19}(b)). For $n=18$ only $\mu=1$ is a multiplier, by Proposition~\ref{o57}; already $\mu=2$ would give a collineation of order divisible by $\mathrm{ord}_{19}2=18$, contrary to \ref{R:Hughes}. So the following analogue of Hall's multiplier theorem would exclude collineations of order $19$:
+
+\emph{Conjecture M.} If a plane of order $n$ has a collineation of prime order $n+1$ fixing an antiflag, every prime divisor of $n$ is a multiplier.
+
+In $PG(2,4)$ with $C_5$ and $PG(2,16)$ with $C_{17}$, $2$ is a multiplier. Without the hypothesis that $n+1$ is prime the statement is false. In $PG(2,8)$ there is a (semilinear) cyclic group of order $9$ fixing an antiflag and regular on $\ell$ whose multipliers are $\{1,4,7\}$. A non-Desarguesian translation plane of order $32$ (kernel $GF(2)$), constructed by computer as a spread invariant under a cyclic group $C_{33}$ regular on $\ell_\infty$, has multiplier group $\{1,4,16,25,31\}$; and the subgroup $C_{11}$, of prime order coprime to $32$ and fixing an antiflag (but not regular on $\ell_\infty$), has as multipliers exactly the squares modulo $11$, so $2$ is not a multiplier. Each of these was computed by two independent programs. In particular a proof of Conjecture M would have to use that $n+1$ is prime; a matrix version of Hall's argument, using only the group-ring equation and $p\mid n$, cannot work, since the group $C_{33}$ above satisfies the same kind of equation. We know no example with $n+1$ prime other than Desarguesian planes, where the conjecture holds.
+\end{remark}
+
+
 \begin{thebibliography}{99}
 \bibitem{AK92} E.\,F. Assmus, Jr.\ and J.\,D. Key, \emph{Designs and their Codes}, Cambridge University Press, 1992.
 \bibitem{Bru55} R.\,H. Bruck, Difference sets in a finite group, \emph{Trans.\ Amer.\ Math.\ Soc.} 78 (1955) 464--481.
@@ -764,5 +897,11 @@ So a collineation of order $5$ exists only if there is a set of $27$ ternary wor
 \bibitem{Yor83} V.\,Y. Yorgov, Binary self-dual codes with automorphisms of odd order, \emph{Problems Inform.\ Transmission} 19 (1983) 260--270.
 \bibitem{WHH14} N. Wetzler, M.\,J.\,H. Heule and W.\,A. Hunt, Jr., DRAT-trim: efficient checking and trimming using expressive clausal proofs, in \emph{SAT 2014}, Lecture Notes in Comput.\ Sci.\ 8561, Springer, 2014, 422--429.
 \bibitem{Whi79} S.\,H. Whitesides, Collineations of projective planes of order $10$, I, II, \emph{J.\ Combin.\ Theory Ser.\ A} 26 (1979) 249--277.
+\bibitem{Bru70} A.\,A. Bruen, Baer subplanes and blocking sets, \emph{Bull.\ Amer.\ Math.\ Soc.} 76 (1970) 342--344.
+\bibitem{GOON} O.\,W. Gnilke, P. \'O Cath\'ain, O. Olmez and G. Nu\~nez Ponasso, Invariants of quadratic forms and applications in design theory, preprint, arXiv:2308.06008.
+\bibitem{HW26} Z. He and J. Wu, Nonexistence results and constructions for signed difference sets, preprint, arXiv:2608.22936, 2026.
+\bibitem{Lan35} W. Landherr, \"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper, \emph{Abh.\ Math.\ Sem.\ Univ.\ Hamburg} 11 (1935) 245--248.
+\bibitem{Moo} G.\,E. Moorhouse, \emph{Incidence Geometry}, lecture notes, University of Wyoming, \url{http://ericmoorhouse.org/handouts/Incidence_Geometry.pdf}.
+\bibitem{PF04} D. Peng and P. Fan, Lower bounds on the Hamming auto- and cross correlations of frequency-hopping sequences, \emph{IEEE Trans.\ Inform.\ Theory} 50 (2004) 2149--2154.
 \end{thebibliography}
 \end{document}
