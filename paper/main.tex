@@ -10,10 +10,10 @@
 \setlength{\emergencystretch}{3em}
 \title{The collineation group of a projective plane of order $18$}
 \author{Yudai Kobayashi}
-\date{Draft, 6 December 2026. Not peer reviewed.}
+\date{Draft, 7 December 2026. Not peer reviewed.}
 \begin{document}
 \begin{abstract}
-Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^3$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; a counting argument modulo $4$ for groups of order $27$ fixing a flag, which excludes groups of order $81$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs.
+Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^3$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; a counting argument modulo $4$ for groups of order $27$ fixing a flag, which excludes groups of order $81$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs. A final section records partial results on the open cases: exclusions for groups of order $27$, the non-existence of hyperovals invariant under a collineation of order $19$, and a reduction of collineations of order $5$ to a problem on ternary codes.
 \end{abstract}
 \maketitle
 
@@ -31,9 +31,9 @@ Let $\Pi$ be a projective plane of order $18$. Then $\mathrm{Aut}\,\Pi$ is one o
 In particular every collineation of $\Pi$ has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$.
 \end{theorem}
 
-The computer-assisted inputs are: the exclusion of collineations of order $17$ \cite{K17}; Propositions~\ref{o49}, \ref{o57} and~\ref{o21}, proved in \cite{SW}; Proposition~\ref{c5mix}; the enumeration of admissible groups used in Theorem~\ref{s34} and in step~(d) of Proposition~\ref{noF2}; and Theorem~\ref{no27}. Everything else is proved by hand. Code and data are in \cite{SW}.
+The computer-assisted inputs are: the exclusion of collineations of order $17$ \cite{K17}; Propositions~\ref{o49}, \ref{o57} and~\ref{o21}, proved in \cite{SW}; Proposition~\ref{c5mix}; the enumeration of admissible groups used in Theorem~\ref{s34} and in step~(d) of Proposition~\ref{noF2}; and Theorem~\ref{no27}. Everything else is proved by hand. Code and data are in \cite{SW}. Section~\ref{sec:partial} contains further results, not used for Theorem~\ref{main}; their code is in the directory \texttt{code/} of the repository of this paper.
 
-\emph{Open cases.} To show that $\mathrm{Aut}\,\Pi$ is a $3$-group, it remains to exclude single collineations of orders $5$, $7$ and $19$, the group $C_{15}$ (its element of order $3$ is an elation or fixes exactly one point; both are open) and $C_7\rtimes C_3$ (one type remains). Among $3$-elements, three types of elements of order $9$ remain (Section~\ref{sec9}).
+\emph{Open cases.} To show that $\mathrm{Aut}\,\Pi$ is a $3$-group, it remains to exclude single collineations of orders $5$, $7$ and $19$, the group $C_{15}$ (its element of order $3$ is an elation or fixes exactly one point; both are open) and $C_7\rtimes C_3$ (one type remains). Among $3$-elements, three types of elements of order $9$ remain (Section~\ref{sec9}), and groups of order $27$ are not excluded. Partial results on these cases are in Section~\ref{sec:partial}.
 
 \emph{History.} Earlier versions of this paper (in the same repository) proved only $|\mathrm{Aut}\,\Pi|=3^am$ with $m\in\{1,5,7,19,49,343\}$ (Theorem~\ref{thm:order} below), with notes added as further cases were excluded; this version incorporates those results.
 
@@ -620,7 +620,132 @@ Computation: two independent programs. The first lists, for each representative,
 
 
 
+\section{Partial results on the open cases}\label{sec:partial}
+The results of this section do not change Theorem~\ref{main}; each settles part of one of the open cases. The hand proofs were re-checked by a separate agent, and each computation was done by two independently written programs unless stated otherwise. The programs are in the directory \texttt{code/} of the repository of this paper.
+
+\subsection{Groups of order $27$}
+By Theorem~\ref{s33} a $3$-group of collineations has order at most $27$. We do not have a complete treatment of order $27$; here are three exclusions.
+
+\begin{lemma}\label{subexp3}
+Let $P$ be a $3$-group of collineations and $w\in Z(P)$ an element of order $3$ of subplane type. Then the kernel of the action of $P$ on $\pi=\mathrm{Fix}(w)$ is $\langle w\rangle$, $P/\langle w\rangle$ is isomorphic to a subgroup of a Sylow $3$-subgroup of $PGL(3,3)$, and $P$ has exponent $3$. If $P$ is abelian, it is elementary abelian of order at most $27$. In particular a collineation group $C_9\times C_3$ contains no element of subplane type.
+\end{lemma}
+\begin{proof}
+$P$ preserves $\pi\cong PG(2,3)$. As in the proof of Theorem~\ref{s33}(3), every non-identity element of the kernel $N$ has fixed set exactly $\pi$ (Lemma~\ref{fix3}), so $N$ acts semiregularly on the $330$ points off $\pi$; as $9\nmid330$, $N=\langle w\rangle$. So $P/\langle w\rangle$ embeds in $\mathrm{Aut}(\pi)=PGL(3,3)$, and lies in a Sylow $3$-subgroup $U$, which has exponent $3$. Hence $g^3\in\langle w\rangle$ for every $g\in P$. If $g^3\ne1$, then $\langle g^3\rangle=\langle w\rangle$, every non-trivial subgroup of $\langle g\rangle$ contains $w$, and the $330$ points off $\pi$ lie in $\langle g\rangle$-orbits of length $9$, which is impossible. So $P$ has exponent $3$. If $P$ is abelian, $P/\langle w\rangle$ is an abelian subgroup of the extraspecial group $U$ of order $27$, so it has order at most $9$, and $|P|\le27$. The group $C_9\times C_3$ is abelian of exponent $9$.
+\end{proof}
+
+\begin{proposition}\label{c33a}
+Let $P\cong C_3^3$ be a collineation group containing a $(Q,\ell)$-elation $z$ and fixing a point $a\in\ell\setminus\{Q\}$. If $P$ contains an element of subplane type, then $P$ contains an element of flag type with centre $a$ and axis $\ell$ \textup{(}type~(c) of Lemma~\ref{flagtab}, with $(f_A,f_B)=(6,0)$ or $(12,0)$\textup{)}.
+\end{proposition}
+\begin{proof}
+$P$ commutes with $z$, so it fixes $Q$ and $\ell$. Let $g\in P$ be of subplane type. It fixes $\ell$ and $a$, so $\ell$ is a line of $\pi_g=\mathrm{Fix}(g)\cong PG(2,3)$ and $a\in\pi_g$; let $\lambda\ne\ell$ be one of the three other lines of $\pi_g$ through $a$, and $H=P_\lambda\ni g$. As $z$ fixes only lines through $Q$, $z\notin H$. Since $P$ is abelian, every line of the orbit $P\lambda$ is fixed by $H$, in particular by $g$; these are lines $\ne\ell$ through $a$, and $g$ fixes only three of them. So $|P\lambda|\le3$, and $H\cong C_3^2$ since $H\cap\langle z\rangle=1$. Suppose that no element of $P$ is of flag type with centre $a$. Let $1\ne h\in H$. By Lemma~\ref{types}, $h$ is not an elation. If $h$ were of flag type, its fixed lines would pass through its centre; $\ell$ and $\lambda$ are fixed, so the centre would be $\ell\cap\lambda=a$. Hence $h$ is of subplane type (Lemma~\ref{coll}). So all eight non-identity elements of $H\cong C_3^2$ fix exactly $13$ points, and Burnside's lemma gives $9\mid343+8\cdot13=447$, which is false.
+\end{proof}
+
+For the third exclusion let $P$ have order $27$ with a central $(Q,\ell)$-elation $z$, and use the notation of Lemmas~\ref{types} and~\ref{typesdual}: $K=\langle z\rangle$, $\bar P=P/K$, $A=\ell\setminus\{Q\}$, $B$ the lines $\ne\ell$ through $Q$, and the type $(f_A,f_B)$ of an element of $\bar P$ of order $3$.
+
+\begin{proposition}\label{viiiA}
+Suppose that $\bar P\cong C_3^2$, that its subgroups of order $3$ are $S_1,S_2$ of type $(3,3)$ and $S_3,S_4$ of type $(6,6)$, and that $\bar P$ fixes a point of $A$ but no line of $B$. This configuration does not occur; dually, neither does the configuration in which $\bar P$ fixes a line of $B$ but no point of $A$.
+\end{proposition}
+\begin{proof}
+\emph{(0) Orbits.} The points of $A$ fixed by $\bar P$ lie among the $3$ points fixed by $S_1$, and their number is $\equiv18\equiv0\pmod 3$ and non-zero; so $\bar P$ fixes exactly three points $a_1,a_2,a_3$, which are also the fixed points of $S_1$ and of $S_2$. On $B$ the stabilizers are proper subgroups of $\bar P$; since $S_1$, $S_2$, $S_3$, $S_4$ fix $3$, $3$, $6$, $6$ lines of $B$, and an orbit with stabilizer $S_k$ consists of lines fixed by $S_k$, $B$ is the union of orbits $\beta_1,\beta_2,\beta_3,\beta'_3,\beta_4,\beta'_4$ of length $3$, where $\beta_k$ (and $\beta'_k$) has stabilizer $S_k$ and $\beta_1$, $\beta_2$ are the sets of lines of $B$ fixed by $S_1$, $S_2$. Let $E_k$ be the preimage of $S_k$ in $P$, of order $9$.
+
+\emph{(1) Subplanes.} By Lemma~\ref{typesdual}, the six elements of $E_1\setminus K$ are of subplane type; they form three subgroups $\langle wz^i\rangle$ ($i=0,1,2$), with three distinct subplanes $\pi_{1,i}=\mathrm{Fix}(wz^i)$ (two of them with a common point off $\ell$ would give a point off $\ell$ fixed by $z$). Each $\pi_{1,i}$ contains $Q$, $\ell$, $a_1,a_2,a_3$ and the three lines of $\beta_1$. Likewise $E_2$ gives three subplanes $\pi_{2,i}$ containing the lines of $\beta_2$. The elements of $P$ whose image lies in $S_3\cup S_4\setminus\{1\}$ have type $(6,6)$, so by Lemma~\ref{typesdual} and the proof of Lemma~\ref{types} all their fixed points lie on $\ell$ and all their fixed lines pass through $Q$ (they are of type (b) of Lemma~\ref{flagtab}, or of order $9$ with cube in $K$); the same holds for $z$.
+
+\emph{(2) Lines through $a_i$.} Let $L_1(a_i)$ be the set of the $9$ lines $\ne\ell$ through $a_i$ of the subplanes $\pi_{1,0},\pi_{1,1},\pi_{1,2}$ (three from each; they are distinct, as a line common to two of them is fixed by a non-trivial power of $z$, hence passes through $Q$), and define $L_2(a_i)$ likewise. A line in $L_1(a_i)\cap L_2(a_i)$ would be fixed by $g\in E_1\setminus K$ and $g'\in E_2\setminus K$, hence by $gg'$, whose image lies in $S_3$ or $S_4$; but such elements fix only lines through $Q$. So the $18$ lines $\ne\ell$ through $a_i$ are $L_1(a_i)\sqcup L_2(a_i)$. Since $E_1$ is normal in $P$ and $P$ fixes $a_i$, $P$ preserves $L_1(a_i)$.
+
+\emph{(3) The lines $m\in\beta_3\cup\beta'_3\cup\beta_4\cup\beta'_4$.} For such $m$ the stabilizer $P_m$ is $E_3$ or $E_4$, whose non-identity elements fix no point off $\ell$ by (1). So $P_m$ acts semiregularly on the $18$ points of $m\setminus\{Q\}$, with two orbits $\Omega(m),\Omega'(m)$ of length $9$. The set $M_i(m)=\{\lambda\cap m:\lambda\in L_1(a_i)\}$ consists of $9$ points of $m\setminus\{Q\}$ and is $P_m$-invariant, so $M_i(m)\in\{\Omega(m),\Omega'(m)\}$.
+
+\emph{(4) Counting.} Let $\lambda\in L_1(a_1)$, a line of $\pi=\pi_{1,i}$. The $9$ lines of $L_1(a_2)$ meet $\lambda$ in $9$ distinct points of $\lambda\setminus\{a_1\}$. For $p\in\lambda\setminus\{a_1\}$ let $m=pQ\in B$.
+If $m\in\beta_1$, then $m$ and $\lambda$ are lines of $\pi$, so $p\in\pi$ and $pa_2$ is a line of $\pi$, i.e.\ $pa_2\in L_1(a_2)$.
+If $m\in\beta_2$ and $pa_2\in L_2(a_2)$, say $pa_2$ is a line of $\pi'=\pi_{2,j}$, then $m$ is a line of $\pi'$, so $p\in\pi'$, and $\lambda=pa_1$ is a line of $\pi'$, contrary to (2); so again $pa_2\in L_1(a_2)$.
+If $m\in\beta_3\cup\beta'_3\cup\beta_4\cup\beta'_4$, then $p\in M_1(m)$, and $pa_2\in L_1(a_2)$ if and only if $p\in M_2(m)$, i.e.\ if and only if $M_1(m)=M_2(m)$.
+Hence $9=3+3+\#\{m:M_1(m)=M_2(m)\}$, where $m$ runs over the $12$ lines of $\beta_3\cup\beta'_3\cup\beta_4\cup\beta'_4$. The same holds for the pairs $(1,3)$ and $(2,3)$.
+
+\emph{(5)} For each of the $12$ lines $m$, the three sets $M_1(m),M_2(m),M_3(m)$ take only two values, so at least one of the three pairs agrees. Summing over $m$, the number of agreeing pairs is at least $12$, but by (4) it is $3+3+3=9$. The dual statement follows by duality.
+\end{proof}
+An orbit-matrix model (CP-SAT, all equations~\eqref{eq:star} and their duals between orbits) is also infeasible for the configuration of Proposition~\ref{viiiA} (\texttt{code/order27/}); for the configuration in which $\bar P$ fixes points of $A$ and lines of $B$ it is feasible, so orbit counting alone does not settle that case. The script \texttt{check\_C.py} lists the element orders of $PGL(3,3)$ ($1,2,3,4,6,8,13$); in particular its $3$-subgroups have exponent $3$, as used in Lemma~\ref{subexp3}.
+
+\subsection{Collineations of order $19$}
+Let $\sigma$ be a collineation of order $19$, with $\mathrm{Fix}(\sigma)=(P,\ell)$ (Proposition~\ref{prop:fixed}(b)). The point orbits are $\{P\}$, $\ell$ and $17$ orbits $O_1,\dots,O_{17}$ of length $19$; the line orbits are $\{\ell\}$, the pencil of $P$, and $17$ orbits $L_1,\dots,L_{17}$. Let $K_{kj}=|m\cap O_k|$ for $m\in L_j$. Each line through $P$ meets each $O_k$ in one point, each line of $L_j$ meets $\ell$ in one point, and the standard orbit counting gives
+\[
+K\ge0,\qquad \textstyle\sum_kK_{kj}=\sum_jK_{kj}=18,\qquad KK^\top=K^\top K=18(I+J).
+\]
+A \emph{hyperoval} is a set of $20$ points, no three collinear; every line meets it in $0$ or $2$ points.
+
+\begin{lemma}\label{hypK}
+$\Pi$ has a $\sigma$-invariant hyperoval if and only if some row of $K$ has the entries $2^9\,0^8$. Dually, $\Pi$ has a $\sigma$-invariant dual hyperoval if and only if some column of $K$ has the entries $2^9\,0^8$.
+\end{lemma}
+\begin{proof}
+A $\sigma$-invariant set of $20$ points is a union of orbits, so it is $\{P\}\cup\ell$ or $\{P\}\cup O_k$; the first is not a hyperoval. The set $\{P\}\cup O_k$ meets each line through $P$ in $2$ points and $\ell$ in none, and it meets a line of $L_j$ in $K_{kj}$ points. So it is a hyperoval if and only if all $K_{kj}\in\{0,2\}$, i.e.\ row $k$ is $2^9\,0^8$ (the row sum is $18$).
+\end{proof}
+
+\begin{proposition}\label{nohyp19}
+There is no $\sigma$-invariant hyperoval and no $\sigma$-invariant dual hyperoval (computer). Hence no row and no column of $K$ is of the form $2^9\,0^8$.
+\end{proposition}
+\begin{proof}[Computation]
+The dual statement follows by applying the computation to the dual plane, which also has order $18$ and admits $\sigma$. Suppose $H=\{P\}\cup O$ is a $\sigma$-invariant hyperoval, and identify $O$ with $\mathbb Z_{19}$ so that $\sigma$ is $x\mapsto x+1$. Then $\ell$ is disjoint from $H$. Each point $X\notin H$ lies on $10$ lines meeting $H$ in two points, which form a perfect matching $F(X)$ of the $20$ points of $H$, and $F(\sigma X)=F(X)+1$. Each orbit of points off $H$ meets the line $P0$ in one point $X_i$ ($i=0,\dots,16$, with $X_0\in\ell$), and $F(X_i)=\{P0\}\cup M_i$ with $M_i$ a perfect matching of $\mathbb Z_{19}\setminus\{0\}$. The conditions are: $M_0$ is a starter (the points of $\ell$ lie on a common line disjoint from $H$, so their matchings are disjoint); every pair of disjoint pairs of $H$ lies in exactly one $F(X)$ (two lines meeting $H$ in disjoint pairs meet in exactly one point, which is off $H$); and the pairs $\{X,Y\}$ with $F(X)\cap F(Y)=\emptyset$ are covered exactly once by the lines missing $H$, which are $\ell$ and the translates of $8$ lines through $X_0$. Conversely these conditions determine a plane of order $18$ with a $\sigma$-invariant hyperoval. Up to multiplication by $\mathbb Z_{19}^\times$ there are $1453$ classes of starters (in total $25{,}905$ starters, the known number). For each class an exhaustive search for $M_1,\dots,M_{16}$ and the lines missing $H$ found no solution.
+
+The search was done by two independently written programs (\texttt{code/order19/hyperoval/impl1}, \texttt{impl2}); for each of the $1453$ classes they agree in the number of candidate matchings, the number of branches at depth $1$ and the number of solutions ($0$); the comparison is in \texttt{compare\_1453\_classes.tsv}. Controls: the same programs for $p=5,9,17$ (planes of order $4,8,16$) find solutions, among them $PG(2,4)$ and the conic-plus-nucleus hyperoval of $PG(2,16)$, and every solution passes a separate check of the plane axioms; for $p=7,11,13$ they find none; the numbers of starters agree with the known values for all $p\le19$.
+\end{proof}
+Proposition~\ref{o57} shows that the stabilizer of such a hyperoval would be $\langle\sigma\rangle$; the search above does not use this. Integer matrices $K$ with the properties displayed above and no row or column $2^9\,0^8$ exist, so Proposition~\ref{nohyp19} does not exclude $\sigma$.
+
+\emph{The binary code.} Let $\hat C\subseteq\mathbb F_2^{344}$ be the extended binary code of $\Pi$ (spanned by the lines, extended by a parity coordinate $\infty$). Its non-zero words have weight at least $n+1=19$ \cite[Ch.~6]{AK92} and even weight, hence weight at least $20$. The group $\langle\sigma\rangle$ acts with the fixed coordinates $P$, $\infty$ and $18$ orbits of length $19$. As $2$ has order $18$ modulo $19$, $\mathbb F_2[\mathbb Z_{19}]=\mathbb F_2e_0\oplus I$, where $I$, the cyclic code of even-weight words of length $19$, is a field $\cong\mathbb F_{2^{18}}$ with identity $e_1$. Then $E=\hat Ce_1\subseteq\hat C$ is an $I$-linear subspace of $I^{18}$.
+
+\begin{proposition}\label{dE4}
+Every non-zero word of $E$ has at least $4$ non-zero coordinates in $I^{18}$.
+\end{proposition}
+\begin{proof}
+Let $c\in E$ have $w$ non-zero coordinates $c_j\in I$. For $\lambda\in I\setminus\{0\}$, $\lambda c\in E\subseteq\hat C$ has binary weight $\sum_j\mathrm{wt}(\lambda c_j)\ge20$, and each term is even and at most $18$. If $w=1$, this is at most $18$. If $w=2$, choose $\lambda=c_1^{-1}\nu$ with $\mathrm{wt}(\nu)=2$; then the weight is $2+\mathrm{wt}(\nu c_2c_1^{-1})$, which is $\ge20$ only if $\nu c_2c_1^{-1}$ has weight $18$; but there are $171$ elements $\nu$ of weight $2$ and only $19$ elements of weight $18$. For $w=3$ a computer search shows that $\min_\lambda\sum_j\mathrm{wt}(\lambda c_j)\le16$ for all $(c_1,c_2,c_3)$; here one may take $c_1=e_1$ and $c_2,c_3$ up to cyclic shifts, $13{,}797$ classes each. Two independent programs (\texttt{code/order19/codeE}) give the maximum $16$.
+\end{proof}
+For $w=4$ there are quadruples $(c_1,\dots,c_4)$ with $\min_\lambda\sum_j\mathrm{wt}(\lambda c_j)=24$, so this argument gives no more.
+
+\emph{The rank of $K$ modulo $3$.}
+\begin{lemma}\label{cap5}
+Let $K$ be a $17\times17$ integer matrix with $KK^\top=K^\top K=18(I+J)$, $\bar K=K\bmod3$ and $r=\mathrm{rank}\,\bar K$. If $r\le5$, then both $\ker\bar K$ and $\ker\bar K^\top$ contain a non-zero vector of weight at most $3$.
+\end{lemma}
+\begin{proof}
+If $r=0$ this is clear. Write $\bar K=X\Phi^\top$ with $X,\Phi\in\mathbb F_3^{17\times r}$ of rank $r$. From $\bar K^\top\bar K=0$ we get $\Phi X^\top X\Phi^\top=0$, hence $X^\top X=\sum_ix_ix_i^\top=0$, where $x_1,\dots,x_{17}$ are the rows of $X$. For a non-zero linear form $g$, $\sum_ig(x_i)^2=0$, so $\#\{i:g(x_i)\ne0\}\equiv0$ and $\#\{i:x_i\in\ker g\}\equiv17\equiv2\pmod3$. Now $\ker\bar K^\top=\{c:\sum_ic_ix_i=0\}$. If it has no non-zero vector of weight $\le3$, then the $x_i$ are non-zero, represent $17$ distinct points of $PG(r-1,3)$, and no three of these are collinear: they form a $17$-cap $S$, and every hyperplane meets $S$ in $\equiv2\pmod3$ points. For $r\le4$ this is impossible, since a cap in $PG(3,3)$ has at most $10$ points. For $r=5$, a hyperplane section of $S$ is a cap in $PG(3,3)$, so its size $k$ is $2$, $5$ or $8$; let $a_k$ be the number of such hyperplanes. Counting hyperplanes through $0,1,2,3$ points of $S$ (three points of a cap span a plane, which lies in $4$ hyperplanes) gives
+\[
+\textstyle\sum a_k=121,\quad\sum ka_k=17\cdot40,\quad\sum k(k-1)a_k=17\cdot16\cdot13,\quad\sum k(k-1)(k-2)a_k=17\cdot16\cdot15\cdot4.
+\]
+The first three give $(a_2,a_5,a_8)=(12,72,37)$, and then the left side of the last is $16{,}752\ne16{,}320$. The statement for $\ker\bar K$ follows in the same way from $\bar K\bar K^\top=0$.
+\end{proof}
+This was checked numerically (\texttt{code/order19/rankK}) on $349$ known matrices $K$ (weight-$\le3$ vectors found by exhaustive search exactly when the rows do not form a cap) and on a $17$-cap of $PG(4,3)$, which satisfies the four counting equations but not the congruence. The lemma does not extend to $r=6$: the file \texttt{k18\_r6cap.txt} contains matrices $K$ with all the properties displayed above, rank $6$ modulo $3$, no row or column $2^9\,0^8$, and no vector of weight $\le3$ in either kernel. So the argument stops at rank $5$.
+
+\subsection{Collineations of order $5$}
+Let $\sigma$ have order $5$, and $\pi_0=\mathrm{Fix}(\sigma)\cong PG(2,3)$. A non-fixed point lies on at most one line of $\pi_0$. Each line $L$ of $\pi_0$ carries $15$ non-fixed points, forming three $\sigma$-orbits, which we label $0,1,2$. The $135$ points on no line of $\pi_0$ (\emph{free} points) form $27$ orbits, and dually the $135$ lines through no point of $\pi_0$ (\emph{exterior} lines) form $27$ orbits. An exterior line $e$ meets the $13$ lines of $\pi_0$ in $13$ distinct points and contains $6$ free points; a free point lies on $6$ exterior lines; a non-fixed point of a line $L$ of $\pi_0$ lies on $9$ exterior lines. For an orbit $\mathcal E$ of exterior lines let $f_{\mathcal E}(L)$ be the label of the orbit containing $e\cap L$, $e\in\mathcal E$; it does not depend on $e$, as $\sigma^k e\cap L=\sigma^k(e\cap L)$. This gives a set $F$ of $27$ words $f_{\mathcal E}\in\{0,1,2\}^{13}$, the coordinates indexed by the lines of $\pi_0$. Let $a(\mathcal E,\mathcal E')$ be the number of coordinates in which two words agree, and $B_{\mathcal X\mathcal E}=|e\cap\mathcal X|$ for an orbit $\mathcal X$ of free points.
+
+\begin{proposition}\label{o5F}
+If $\Pi$ has a collineation of order $5$, the set $F$ has the following properties:
+\begin{enumerate}[label=(F\arabic*)]
+\item in each coordinate, each symbol occurs in exactly $9$ words;
+\item $a(\mathcal E,\mathcal E')+(B^\top B)_{\mathcal E\mathcal E'}=5$ for $\mathcal E\ne\mathcal E'$; in particular $a(\mathcal E,\mathcal E')\le5$;
+\item each column of $B$ and each row of $B$ has the non-zero entries $2,2,1,1$, so for each word $\mathcal E$ the numbers $\delta(\mathcal E,\mathcal E')=5-a(\mathcal E,\mathcal E')$, $\mathcal E'\ne\mathcal E$, arise by distributing the contributions $4,2,2$, $4,2,2$, $2,2,1$, $2,2,1$ (one triple for each orbit $\mathcal X$ with $B_{\mathcal X\mathcal E}\ne0$, the three members of a triple going to distinct words) with all sums at most $5$; this leaves $32$ possibilities for the multiset $\{a(\mathcal E,\mathcal E'):\mathcal E'\ne\mathcal E\}$;
+\item for two lines $L\ne L'$ of $\pi_0$ and labels $y,y'$, at most $5$ words have $y$ in coordinate $L$ and $y'$ in coordinate $L'$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(F1) The $5$ points of an orbit $Y$ on $L$ lie on $45$ exterior lines, and each orbit $\mathcal E$ with $f_{\mathcal E}(L)=Y$ contributes exactly one line through each point of $Y$.
+
+(F2) Fix $e\in\mathcal E$ and count the points of $e$ on the $5$ lines of $\mathcal E'$. A point on a line $L$ of $\pi_0$ arises if and only if $f_{\mathcal E}(L)=f_{\mathcal E'}(L)$, and then from exactly one line of $\mathcal E'$; a free point of $e$ in $\mathcal X$ lies on $B_{\mathcal X\mathcal E'}$ lines of $\mathcal E'$. Since $e$ meets each of the $5$ lines once, $a+(B^\top B)_{\mathcal E\mathcal E'}=5$.
+
+(F3) Let $x\in\mathcal X$ and $S=\{i:\sigma^ix\in e\}\subseteq\mathbb Z_5$. As $e$ and $\sigma^je$ ($j\ne0$) share one point, $|S\cap(S+j)|\le1$; if $|S|\ge3$, the $6$ ordered differences would repeat one of the $4$ non-zero values. So $B_{\mathcal X\mathcal E}\le2$. The point $e\cap\sigma^je$ is free (if it lay on a line $L$ of $\pi_0$, it would be $e\cap L$ and fixed by $\sigma^j$), so the differences $\pm1$ and $\pm2$ each occur in exactly one orbit, and these two orbits are distinct (otherwise $|S|\ge3$). Hence the $6$ free points of $e$ lie in orbits with $B=2,2,1,1$; dually for rows. Then $\delta(\mathcal E,\mathcal E')=(B^\top B)_{\mathcal E\mathcal E'}=\sum_{\mathcal X}B_{\mathcal X\mathcal E}B_{\mathcal X\mathcal E'}$, and the row of an orbit $\mathcal X$ with $B_{\mathcal X\mathcal E}=2$ (resp.\ $1$) contributes $2\cdot\{2,1,1\}$ (resp.\ $1\cdot\{2,2,1\}$) to three distinct words. The $32$ possibilities were enumerated by two programs.
+
+(F4) Let $y\in Y\subseteq L$ and let $Y'$ be the orbit on $L'$. The $5$ lines $yy'$, $y'\in Y'$, are distinct and not lines of $\pi_0$. A word with $f(L)=Y$, $f(L')=Y'$ gives exactly one of them (its line through $y$), and different words give different lines. So their number is at most $5$.
+\end{proof}
+
+\begin{proposition}\label{o5spec}
+In the situation of Proposition~\ref{o5F}, let $c_2(\mathcal E)=\sum_{\mathcal E'\ne\mathcal E}\binom{a(\mathcal E,\mathcal E')}{2}$. Then $c_2(\mathcal E)\le195$ for every word; no $8$ words pairwise agree in $5$ coordinates; no $4$ words pairwise agree in at most $1$ coordinate; and no $5$ words pairwise agree in at most $2$ coordinates.
+\end{proposition}
+\begin{proof}
+Let $A=(a(\mathcal E,\mathcal E'))$ with diagonal $13$. By (F2) and (F3), $A=18I+5J-B^\top B$, and $A=YY^\top$ for the $27\times39$ incidence matrix $Y$ of the words and the coordinate values. By (F1), $A$ has row sums $117$. With $\Pi_1=I-J/27$, $Q=\Pi_1A\Pi_1$ is positive semidefinite, and $Q=18\Pi_1-\Pi_1B^\top B\Pi_1\preceq18I$; so $Q^2\preceq18Q$. The entries of $Q$ are $a(\mathcal E,\mathcal E')-13/3$, so $(Q^2)_{\mathcal E\mathcal E}=2c_2(\mathcal E)-234$ and $18Q_{\mathcal E\mathcal E}=156$, which gives $c_2\le195$. For a set $S$ of words, $\mathbf 1_S^\top Q\mathbf 1_S\ge0$ gives $\sum_{\mathcal E\ne\mathcal E'\in S}a\ge\frac{13}3|S|^2-13|S|$; and since the columns of $B$ sum to $6$, $\|B\mathbf 1_S\|^2\ge(6|S|)^2/27$, so $\sum_{\mathcal E\ne\mathcal E'\in S}a\le5|S|+\frac{11}3|S|^2$ (sums over ordered pairs). For $|S|=8$ and all $a=5$: $280>274\tfrac23$. For $|S|=4$ and all $a\le1$: $12<17\tfrac13$. For $|S|=5$ and all $a\le2$: $40<43\tfrac13$.
+\end{proof}
+The bound $c_2\le195$ excludes $3$ of the $32$ possibilities in (F3).
+
+So a collineation of order $5$ exists only if there is a set of $27$ ternary words of length $13$ with (F1)--(F4); we have not been able to decide whether one exists. For a plane of order $12$ and a collineation of order $5$ fixing a Fano subplane, a case excluded by Janko and van Trung \cite{JvT82}, the same derivation gives $16$ binary words of length $7$ with each symbol $8$ times per coordinate and (F2)--(F4) unchanged (with the same $32$ possibilities). There is no such set: SAT encodings written independently by two programs (\texttt{code/order5/impl1}, \texttt{impl2}) are unsatisfiable (CaDiCaL, under a minute), and the DRAT proofs were verified with drat-trim \cite{WHH14}. Controls: dropping (F4), or the restriction to the $32$ possibilities, gives satisfiable instances, whose solutions were decoded and checked directly. For order $18$ the corresponding SAT encoding (\texttt{fsat2.py}), also with the conditions of Proposition~\ref{o5spec}, did not finish, nor did column-by-column generation or a two-stage search over the pair tables of (F4).
+
+
 \begin{thebibliography}{99}
+\bibitem{AK92} E.\,F. Assmus, Jr.\ and J.\,D. Key, \emph{Designs and their Codes}, Cambridge University Press, 1992.
 \bibitem{Bru55} R.\,H. Bruck, Difference sets in a finite group, \emph{Trans.\ Amer.\ Math.\ Soc.} 78 (1955) 464--481.
 \bibitem{BRY05} S. Bouyuklieva, R. Russeva and N. Yankov, On the structure of binary self-dual codes having an automorphism of order a square of an odd prime, \emph{IEEE Trans.\ Inform.\ Theory} 51 (2005) 3678--3686.
 \bibitem{Dem68} P. Dembowski, \emph{Finite Geometries}, Springer, 1968.
@@ -632,10 +757,12 @@ Computation: two independent programs. The first lists, for each representative,
 \bibitem{Hug57} D.\,R. Hughes, Generalized incidence matrices over group algebras, \emph{Illinois J.\ Math.} 1 (1957) 545--551.
 \bibitem{HugTAMS} D.\,R. Hughes, Collineations and generalized incidence matrices, \emph{Trans.\ Amer.\ Math.\ Soc.} 86 (1957) 284--296.
 \bibitem{JvT} Z. Janko and Tran van Trung, Projective planes of order $12$ do not possess an elation of order $3$, \emph{Studia Sci.\ Math.\ Hungar.} 16 (1981) 115--118.
+\bibitem{JvT82} Z. Janko and Tran van Trung, The full collineation group of any projective plane of order $12$ is a $\{2,3\}$-group, \emph{Geom.\ Dedicata} 12 (1982) 101--110.
 \bibitem{K17} Y. Kobayashi, A projective plane of order $18$ admits no collineation of order $17$ (computer-assisted), preprint, \url{https://github.com/yudaikobayashi/finite-projective-plane-order-18}.
 \bibitem{LTS89} C.\,W.\,H. Lam, L. Thiel and S. Swiercz, The non-existence of finite projective planes of order $10$, \emph{Canad.\ J.\ Math.} 41 (1989) 1117--1123.
 \bibitem{SW} Y. Kobayashi, Small words in the binary code of a projective plane of order $18$, preprint, \url{https://github.com/yudaikobayashi/plane18-small-words}.
 \bibitem{Yor83} V.\,Y. Yorgov, Binary self-dual codes with automorphisms of odd order, \emph{Problems Inform.\ Transmission} 19 (1983) 260--270.
+\bibitem{WHH14} N. Wetzler, M.\,J.\,H. Heule and W.\,A. Hunt, Jr., DRAT-trim: efficient checking and trimming using expressive clausal proofs, in \emph{SAT 2014}, Lecture Notes in Comput.\ Sci.\ 8561, Springer, 2014, 422--429.
 \bibitem{Whi79} S.\,H. Whitesides, Collineations of projective planes of order $10$, I, II, \emph{J.\ Combin.\ Theory Ser.\ A} 26 (1979) 249--277.
 \end{thebibliography}
 \end{document}

@@ -20,6 +20,7 @@ The computer-assisted steps are: no collineation of order 17 ([finite-projective
 
 ## History
 
+- **2026-12-07.** New final section with partial results on the open cases (not changing the main theorem): a 3-group with a central element of subplane type has exponent 3; two configurations of groups of order 27 excluded by hand; no hyperoval invariant under a collineation of order 19 (computer, two programs), with consequences for its orbit matrix and binary code, and a lemma on the rank of the orbit matrix mod 3; a reduction of collineations of order 5 to a set of 27 ternary words of length 13, whose order-12 analogue is shown not to exist (SAT, DRAT-checked). Code for these is in `code/`.
 - **2026-12-06.** Every 3-subgroup of Aut Π has order at most 27 (Theorem s33). The new ingredient is a counting argument modulo 4 for groups of order 27 fixing a flag; the proof is by hand except for one step that uses the existing enumeration of admissible groups.
 - **2026-12-05.** Rewritten as a paper on the whole collineation group (title changed from "The order of the collineation group of a projective plane of order 18"). New: every 3-subgroup has order at most 3^4 and exponent at most 9; no collineation of order 27; Aut Π is C5 or C15 when 5 divides its order.
 - **2026-12-05.** No abelian collineation group of order 81; C5 × P and 7 ⋊ 3 described.
