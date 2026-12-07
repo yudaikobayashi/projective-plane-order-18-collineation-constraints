@@ -1,5 +1,5 @@
 """Independent numeric check of lemma cap5 (o19rk NOTES s4). Own code (no import from o19rk)."""
-import itertools, random, collections, sys
+import itertools, random, collections, sys, os
 import numpy as np
 def loadK(fn):
     out=[]
@@ -53,7 +53,8 @@ def hyp_ok(X):
         k=int(((X@np.array(g))%3==0).sum())
         if k%3!=2: bad+=1
     return bad
-files={'t3':'../o19jvt/k18_t3.txt','z19':'../o19jvt/k18_z19.txt','barrier':'../o19rk/barrier_K.txt'}
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data')
+files={'t3':os.path.join(D,'k18_t3.txt'),'z19':os.path.join(D,'k18_z19.txt'),'barrier':os.path.join(D,'barrier_K.txt')}
 def has29(K):
     t=[0]*8+[2]*9
     return any(sorted(K[i].tolist())==t or sorted(K[:,i].tolist())==t for i in range(17))
