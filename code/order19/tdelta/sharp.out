@@ -1,0 +1,5 @@
+derangements in PGammaL: 6272  in PGL: 1920
+solutions: 120 time 1178.4s
+with element outside PGL: 0  closed under product (subgroups): 120
+distinct cyclic subgroups gen by PGL derangements: 120 {17}
+solution sets == these subgroups: True
