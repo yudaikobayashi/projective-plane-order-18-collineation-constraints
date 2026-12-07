@@ -10,10 +10,10 @@
 \setlength{\emergencystretch}{3em}
 \title{The collineation group of a projective plane of order $18$}
 \author{Yudai Kobayashi}
-\date{Draft, 7 December 2026. Not peer reviewed.}
+\date{Draft, 8 December 2026. Not peer reviewed.}
 \begin{document}
 \begin{abstract}
-Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^3$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; a counting argument modulo $4$ for groups of order $27$ fixing a flag, which excludes groups of order $81$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs. A final section records partial results on the open cases: exclusions for groups of order $27$, the non-existence of hyperovals invariant under a collineation of order $19$ and the resulting uniqueness of the binary code of its orbit matrix, and a reduction of collineations of order $5$ to a problem on ternary codes, together with the exclusion of invariant code words of weight $28$. A last section records why arithmetic methods (rational, character, $p$-adic and code-theoretic conditions) do not exclude collineations of orders $5$, $7$, $19$: their conditions are satisfiable, and known planes of other orders share the relevant arithmetic data.
+Let $\Pi$ be a projective plane of order $18$, if one exists. We show that $\mathrm{Aut}\,\Pi$ is a $3$-group of order at most $3^3$ and exponent at most $9$, or one of $C_5$, $C_{15}$, $C_7$, $C_7\rtimes C_3$, $C_{19}$; in particular every collineation has order $1$, $3$, $5$, $7$, $9$, $15$ or $19$. Besides classical results (Hughes, Feit--Thompson, Bruck, Gordon, Tarry), the main ingredients are: a group of elations with common centre and axis of order $n/2$ in a plane of order $n\equiv2\pmod4$ would give a Hadamard matrix of order $n$; a Hughes-type parity condition for elements of order $3^e$; an elementary difference argument for elements of order $9$; a counting argument modulo $4$ for groups of order $27$ fixing a flag, which excludes groups of order $81$; and a reduction of elements of order $27$ to a small combinatorial problem, settled by computer. The computer-assisted steps were each done with at least two independently written programs. A final section records partial results on the open cases: exclusions for groups of order $27$, the non-existence of hyperovals invariant under a collineation of order $19$ and the resulting uniqueness of the binary code of its orbit matrix, and a reduction of collineations of order $5$ to a problem on ternary codes, together with the exclusion of invariant code words of weight $28$. Another section classifies the fixed structures of collineations of order $3$ and shows that all open cases other than single collineations of orders $5$, $7$, $19$ and groups of order $27$ of exponent $3$ would be settled by excluding two types: elations, whose orbit structure is a symmetric transversal design $\mathrm{STD}_3[18;6]$ that cannot be ``completely sub'' as in $PG(2,9)$ and $PG(2,27)$, and collineations fixing only a flag. A last section records why arithmetic methods (rational, character, $p$-adic and code-theoretic conditions) do not exclude collineations of orders $5$, $7$, $19$: their conditions are satisfiable, and known planes of other orders share the relevant arithmetic data.
 \end{abstract}
 \maketitle
 
@@ -33,7 +33,7 @@ In particular every collineation of $\Pi$ has order $1$, $3$, $5$, $7$, $9$, $15
 
 The computer-assisted inputs are: the exclusion of collineations of order $17$ \cite{K17}; Propositions~\ref{o49}, \ref{o57} and~\ref{o21}, proved in \cite{SW}; Proposition~\ref{c5mix}; the enumeration of admissible groups used in Theorem~\ref{s34} and in step~(d) of Proposition~\ref{noF2}; and Theorem~\ref{no27}. Everything else is proved by hand. Code and data are in \cite{SW}. Section~\ref{sec:partial} contains further results, not used for Theorem~\ref{main}; their code is in the directory \texttt{code/} of the repository of this paper. Section~\ref{sec:limits} records the limits of arithmetic methods for the remaining collineations of prime order.
 
-\emph{Open cases.} To show that $\mathrm{Aut}\,\Pi$ is a $3$-group, it remains to exclude single collineations of orders $5$, $7$ and $19$, the group $C_{15}$ (its element of order $3$ is an elation or fixes exactly one point; both are open) and $C_7\rtimes C_3$ (one type remains). Among $3$-elements, three types of elements of order $9$ remain (Section~\ref{sec9}), and groups of order $27$ are not excluded. Partial results on these cases are in Section~\ref{sec:partial}.
+\emph{Open cases.} To show that $\mathrm{Aut}\,\Pi$ is a $3$-group, it remains to exclude single collineations of orders $5$, $7$ and $19$, the group $C_{15}$ (its element of order $3$ is an elation or fixes exactly one point; both are open) and $C_7\rtimes C_3$ (one type remains). Among $3$-elements, three types of elements of order $9$ remain (Section~\ref{sec9}), and groups of order $27$ are not excluded. Partial results on these cases are in Section~\ref{sec:partial}. By Section~\ref{sec:o3}, all of them except single collineations of orders $5$, $7$, $19$ and groups of order $27$ of exponent $3$ would follow from the exclusion of two types of collineations of order $3$: elations, and collineations fixing exactly one point and one line.
 
 \emph{History.} Earlier versions of this paper (in the same repository) proved only $|\mathrm{Aut}\,\Pi|=3^am$ with $m\in\{1,5,7,19,49,343\}$ (Theorem~\ref{thm:order} below), with notes added as further cases were excluded; this version incorporates those results.
 
@@ -898,6 +898,209 @@ If (Z$_{12}$) holds, then $\mathcal T_{23}\in G(1)$ violates (C$_{13}$) and $\ma
 The list of shapes in the proof agrees with a computer enumeration over all $J$ (weight $28$ occurs only for $(|J|,a,|U|)=(0,13,3)$, $(3,7,1)$, $(4,8,0)$, the last excluded by Lemma~\ref{o5local}), and the possible patterns of $B$ in shape (II) were enumerated by a separate script, in agreement with steps (iii) and (iv) (single implementations, not in the repository). We have not been able to exclude the remaining weights, so Proposition~\ref{o5word} does not yet lead to a contradiction.
 
 
+\section{Collineations of order $3$}\label{sec:o3}
+
+Throughout, $t$ is a collineation of order $3$ of a projective plane $\Pi$ of order $18$. No single collineation of order $3$ has been excluded. In this section we classify the possible fixed structures (Section~\ref{sec:o3:types}), show that two of the five types carry all the remaining group-theoretic cases (Section~\ref{sec:o3:red}), and describe the structure of these two types: elations (Section~\ref{sec:o3:E}) and collineations fixing only a flag (Section~\ref{sec:o3:F1}). Section~\ref{sec:o3:sat} records necessary conditions that we checked; none of them gives a contradiction. Nothing in this section is used for Theorem~\ref{main}.
+
+\subsection{Fixed structures}\label{sec:o3:types}
+
+\begin{proposition}\label{o3:types}
+Let $t$ be a collineation of order $3$ of $\Pi$. Then exactly one of the following holds.
+\begin{enumerate}
+\item[(S)] $\Fix(t)$ is a subplane of order $3$ \textup{(}$13$ fixed points, $13$ fixed lines\textup{)}.
+\item[(E)] $t$ is an elation, with centre $Q$ and axis $\ell$; the fixed points are the $19$ points of $\ell$, the fixed lines the $19$ lines through $Q$.
+\item[(F$_k$)] $k\in\{1,7,13\}$, and there is a flag $(Q,\ell)$ such that the fixed points are $k$ points of $\ell$, among them $Q$, and the fixed lines are $k$ lines through $Q$, among them $\ell$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We use three facts. (i) The non-fixed points lie in orbits of length $3$, so $f:=|\Fix(t)|\equiv343\equiv1\pmod3$; in particular $f\ge1$. Likewise a fixed line carries $\equiv19\equiv1\pmod3$ fixed points, and dually a fixed point lies on $\equiv1\pmod3$ fixed lines. (ii) $t$ fixes as many lines as points \cite{Dem68}. (iii) By Lemma~\ref{par9} with $e=1$, the number $(343-f)/3$ of point orbits of length $3$ is even, i.e.\ $f$ is odd.
+
+If $\Fix(t)$ contains a quadrangle, it is a subplane (Proposition~\ref{prop:fixed}) of some order $m$, with $m\le3$ by \ref{R:Bruck} and $m+1\equiv1\pmod 3$ by (i); so $m=3$, case (S).
+
+Suppose $\Fix(t)$ contains no quadrangle. If the fixed points are not collinear, Lemma~\ref{lem:quad} gives a line $\ell$ and a fixed point $Q'\notin\ell$ with $\Fix(t)\subseteq\ell\cup\{Q'\}$; as the fixed points are not collinear, $\ell$ contains at least two of them and is fixed. Let $x\in\ell$ be fixed. The fixed line $Q'x$ meets $\ell$ only in $x$, so its fixed points are exactly $Q'$ and $x$, contrary to (i). Hence all fixed points lie on a line, and dually all fixed lines pass through a point. Let $k=f$, the number of fixed points and, by (ii), of fixed lines.
+
+If $k\ge2$, the fixed points span a unique line $\ell$, which is fixed, and the fixed lines meet in a unique point $Q$, which is fixed; as $\ell$ is a fixed line, $Q\in\ell$. If $k=1$, let $Q$ be the fixed point and $\ell$ the fixed line; by (i), $Q$ lies on at least one fixed line, so $Q\in\ell$. In both cases the fixed points lie on $\ell$ and include $Q$, and the fixed lines pass through $Q$ and include $\ell$. By (i) and (iii), $k\le19$ is odd and $\equiv1\pmod3$, so $k\in\{1,7,13,19\}$.
+
+If $k=19$, $t$ fixes $\ell$ pointwise, so it is a perspectivity with axis $\ell$ \cite{HP73}; a homology of order $3$ would generate a group of homologies with common centre and axis of order $3\nmid17=n-1$, so $t$ is an elation, and its centre is the common point $Q$ of its fixed lines. This is case (E); the remaining values give (F$_k$). The cases are mutually exclusive since they have different numbers of fixed points, or, for $k=13$, since a subplane contains a quadrangle.
+\end{proof}
+
+This agrees with Lemma~\ref{coll}. The other conceivable fixed structures of a collineation of order $3$ are excluded as follows: homologies ($3\nmid 17$), Baer subplanes ($18$ is not a square), Fano subplanes and triangles (a fixed line would carry $2$ or $3\not\equiv1$ fixed points), an antiflag (the fixed line carries no fixed point), a line together with a point off it (the proof above), no fixed point ($f\equiv1$), and the flag types with $k\in\{4,10,16\}$ (Lemma~\ref{par9}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lllp{7.2cm}}
+type & fixed points/lines & orbits of length $3$ & point orbits of length $3$, by position \\\hline
+S & $13$ & $110$ & $65$ on lines of $\pi_0=\Fix(t)$, $45$ on no line of $\pi_0$\\
+E & $19$ & $108$ & $6$ on each line $\ne\ell$ through $Q$\\
+F$_{13}$ & $13$ & $110$ & $2$ on $\ell$, $72$ on the $12$ fixed lines $\ne\ell$, $36$ on the other $6$ lines through $Q$\\
+F$_7$ & $7$ & $112$ & $4$ on $\ell$, $36$ on the $6$ fixed lines $\ne\ell$, $72$ on the other $12$ lines through $Q$\\
+F$_1$ & $1$ & $114$ & $6$ on $\ell$, $108$ off $\ell$
+\end{tabular}
+\caption{The five types. The point orbits and line orbits of length $3$ are equinumerous.}\label{o3:tab}
+\end{table}
+
+For type S, a point off $\pi_0$ lies on at most one line of $\pi_0$, so the lines of $\pi_0$ carry $13\cdot15=195$ further points and $135$ points lie on no line of $\pi_0$. For the flag types, a point $\ne Q$ of a fixed line $m\ne\ell$ through $Q$ is not fixed, and a non-fixed line through $Q$ carries no fixed point other than $Q$; the counts follow.
+
+\begin{remark}\label{o3:twins}
+Let $q=3^e$. An element of order $3$ of $PGL(3,q)$ has a lift $A$ with $A^3=\lambda I$; as cubing is a bijection of $\mathbb F_q$ we may take $\lambda=1$, so $(A-I)^3=0$ and $A$ is a transvection (type E) or a single Jordan block (one fixed point and one fixed line, type F$_1$). An element of order $3$ of $P\Gamma L(3,q)$ outside $PGL(3,q)$ exists only if $3\mid e$; it is $\tau\colon v\mapsto A\phi(v)$, where $\phi$ is a field automorphism of order $3$ applied to the coordinates, with fixed field $\mathbb F_{q_0}$, $q_0^3=q$. Then $A\phi(A)\phi^2(A)=\lambda I$; applying $\phi$ and multiplying by $A$ on the left gives $\lambda A=\phi(\lambda)A$, so $\lambda\in\mathbb F_{q_0}^*$, and replacing $A$ by $cA$ with a suitable $c$ (the norm $\mathbb F_q^*\to\mathbb F_{q_0}^*$ is onto) we get $\lambda=1$. By the version of Hilbert's Theorem~90 for $GL_3$ \cite[Ch.~X, \S1, Prop.~3]{Ser79}, $A=B^{-1}\phi(B)$ for some $B\in GL(3,q)$, so $\tau=B^{-1}\phi B$ is conjugate to $\phi$, whose fixed points form the subplane $PG(2,q_0)$. Hence types E and F$_1$ occur in $PG(2,9)$ and $PG(2,27)$, type S occurs in $PG(2,27)$, and types F$_7$ and F$_{13}$ occur in no $PG(2,3^e)$.
+\end{remark}
+
+\subsection{The two key types}\label{sec:o3:red}
+
+\begin{proposition}\label{o3:red}
+\begin{enumerate}[label=(\alph*)]
+\item If $g$ has order $9$, then $g^3$ is of type E or F$_1$.
+\item If $g$ has order $27$, then $g^9$ is of type E.
+\item If $g$ has order $15$, then $g^5$ is of type E or F$_1$.
+\item In a collineation group $C_7\rtimes C_3$, the elements of order $3$ are of type F$_1$.
+\end{enumerate}
+Consequently, if $\Pi$ has no collineation of order $3$ of type E and none of type F$_1$, then $\Pi$ has no collineation of order $9$, $15$ or $27$ and no collineation group $C_7\rtimes C_3$, and $\mathrm{Aut}\,\Pi$ is $C_5$, $C_7$, $C_{19}$, or a $3$-group of exponent at most $3$ and order at most $27$ whose elements of order $3$ are of types S, F$_7$, F$_{13}$.
+\end{proposition}
+\begin{proof}
+(a) Put $h=g^3$. Every non-trivial subgroup of $\langle g\rangle$ contains $h$, so a point not fixed by $h$ lies in an orbit of length $9$, and $|\Fix(h)|\equiv343\equiv1\pmod9$. Of the values $13,19,13,7,1$ (types S, E, F$_{13}$, F$_7$, F$_1$) only $19$ and $1$ are $\equiv1\pmod9$.
+(b) This is Proposition~\ref{ord27}.
+(c) $\langle g\rangle\cong C_5\times C_3$, and by Theorem~\ref{m5} (with $G=\langle g\rangle$) the element $g^5$ of order $3$ is an elation or fixes exactly one point and one line; the latter is type F$_1$ by Proposition~\ref{o3:types}.
+(d) This is Proposition~\ref{o21}.
+
+For the consequence: by (a)--(d) there are no elements of order $9$, $15$, $27$ and no group $C_7\rtimes C_3$. In Theorem~\ref{main}, case (1) becomes a $3$-group of exponent $3$ and order at most $27$, case (2) becomes $C_5$ (a group $C_{15}$ is cyclic and contains an element of order $15$), case (3) becomes $C_7$, and case (4) is $C_{19}$.
+\end{proof}
+
+More precisely, excluding type E alone removes the elements of order $27$, the case of $C_{15}$ in which the element of order $3$ is an elation, and the elements of order $9$ whose cube is an elation (by Proposition~\ref{ord9f13} these have $1$ or $7$ fixed points); excluding type F$_1$ alone removes $C_7\rtimes C_3$, the other case of $C_{15}$, and the elements of order $9$ whose cube is of type F$_1$. These are exactly the open cases listed in the introduction other than single collineations of orders $5$, $7$, $19$ and groups of order $27$ of exponent $3$.
+
+\subsection{Elations and symmetric nets}\label{sec:o3:E}
+
+Let $\sigma$ be an elation of order $3$ with centre $Q$ and axis $L$. Define an incidence structure $\mathcal N=\mathcal N(\sigma)$:
+\begin{itemize}
+\item \emph{points}: the $108$ $\sigma$-orbits of points off $L$; they fall into $18$ \emph{point classes}, one for each line $m\ne L$ through $Q$, each consisting of the $6$ orbits on $m$;
+\item \emph{blocks}: the $108$ $\sigma$-orbits of lines not through $Q$; they fall into $18$ \emph{block classes}, one for each point $R\in L\setminus\{Q\}$, each consisting of the $6$ orbits of lines $\ne L$ through $R$;
+\item a point orbit $O$ is incident with a block $B$ if some point of $O$ lies on some line of $B$.
+\end{itemize}
+The lines of a block $B$ pass through the same point $R\in L$ (the point fixed by $\sigma$ on any of them) and meet nowhere else; so a point off $L$ lies on at most one line of $B$, and if $O$ is incident with $B$, each point of $O$ lies on exactly one line of $B$.
+
+\begin{lemma}\label{o3:net}
+\begin{enumerate}[label=(\alph*)]
+\item Every block is incident with exactly one point orbit of each point class, and every point orbit with exactly one block of each block class.
+\item Two distinct point orbits of the same class are incident with no common block; two point orbits of different classes are incident with exactly $3$ common blocks. Dually, two distinct blocks of the same class have no common point orbit, and two blocks of different classes have exactly $3$.
+\end{enumerate}
+So $\mathcal N$ is a symmetric $(3,6)$-net: a symmetric group divisible design with $108$ points in $18$ groups of size $6$, block size $18$, $\lambda_1=0$, $\lambda_2=3$, whose dual has the same parameters; in the notation of Beth, Jungnickel and Lenz, a symmetric transversal design $\mathrm{STD}_3[18;6]$. Equivalently, numbering the orbits in each class, the incidence matrix of $\mathcal N$ is an $18\times18$ array of $6\times6$ permutation matrices $P_{mR}$ with
+\[
+\sum_{R}P_{mR}P_{m'R}^{\top}=3J\quad(m\ne m'),\qquad \sum_{m}P_{mR}^{\top}P_{mR'}=3J\quad(R\ne R').
+\]
+\end{lemma}
+\begin{proof}
+(a) A line $b$ not through $Q$ meets each line $m\ne L$ through $Q$ in one point, which is off $L$ since $b\cap L\ne Q$. For a point $x$ off $L$ and $R\in L\setminus\{Q\}$, the line $xR$ is the only line through $x$ and $R$, and it does not pass through $Q$.
+(b) Points of the same class: a block is incident with only one orbit of each class by (a). Let $O\subseteq m$, $O'\subseteq m'$, $m\ne m'$, and $x\in O$. The three lines $xy$, $y\in O'$, do not pass through $Q$, and lie in distinct $\sigma$-orbits: $xy'=\sigma^i(xy)$ with $\sigma^i\ne1$ would contain $x$ and $\sigma^ix$, hence equal $m$. So $O,O'$ have at least $3$ common blocks. Conversely, a common block has exactly one line through $x$, and this line meets $m'$ in a point of the unique orbit of class $m'$ incident with the block, namely $O'$. So there are exactly $3$. The dual statements follow in the same way (or by duality, since the dual of an elation is an elation).
+The matrix form restates (a) and (b).
+\end{proof}
+
+The plane $\Pi$ is recovered from $\mathcal N$ together with a labelling of the incidences by elements of $\langle\sigma\rangle\cong C_3$ (a $108\times108$ matrix $W$ over $\{0\}\cup\{1,\omega,\omega^2\}$ with support $\mathcal N$ and $WW^*=18I$); we do not use this.
+
+\emph{Invariant subplanes.} By a \emph{$J$} of $\mathcal N$ we mean three point orbits and three blocks such that each of the blocks is incident with each of the point orbits (a $3\times3$ all-one submatrix of the incidence matrix).
+
+\begin{proposition}\label{o3:Jsub}
+The $J$'s of $\mathcal N$ correspond bijectively to the $\sigma$-invariant subplanes of order $3$ of $\Pi$. Every such subplane $\pi_0$ contains $Q$, $L\cap\pi_0$ is a line of $\pi_0$, and $\sigma$ acts on $\pi_0$ as an elation with centre $Q$ and axis $L\cap\pi_0$.
+\end{proposition}
+\begin{proof}
+\emph{From a $J$ to a subplane.} Let $O_1,O_2,O_3$ and $B_1,B_2,B_3$ form a $J$. By Lemma~\ref{o3:net}(a) the $O_i$ lie in distinct classes $m_1,m_2,m_3$, and by Lemma~\ref{o3:net}(b) the $B_j$ lie in distinct classes $R_1,R_2,R_3$. Let $S$ be the set of $13$ points $O_1\cup O_2\cup O_3\cup\{Q,R_1,R_2,R_3\}$, and $\Lambda$ the set of $13$ lines $L,m_1,m_2,m_3$ and the nine lines of $B_1\cup B_2\cup B_3$. Each line of $\Lambda$ contains exactly $4$ points of $S$: $m_i\cap S=\{Q\}\cup O_i$, $L\cap S=\{Q,R_1,R_2,R_3\}$, and a line $x$ of $B_j$ contains $R_j$ and, for each $i$, the point $x\cap m_i$, which lies in the unique orbit of class $m_i$ incident with $B_j$, namely $O_i$. Dually each point of $S$ lies on exactly $4$ lines of $\Lambda$: a point of $O_i$ on $m_i$ and on one line of each $B_j$; $Q$ on $L,m_1,m_2,m_3$; $R_j$ on $L$ and the three lines of $B_j$. Two lines of $\Lambda$ meet in at most one point of $S$, and the number of pairs of lines of $\Lambda$ meeting in $S$ is $13\binom42=78=\binom{13}2$; so any two lines of $\Lambda$ meet in a point of $S$, and in the same way any two points of $S$ are joined by a line of $\Lambda$. Two points of $O_2$ and two of $O_3$ form a quadrangle. Hence $(S,\Lambda)$ is a subplane of order $3$, and it is $\sigma$-invariant.
+
+\emph{The action.} Let $\pi_0$ be any $\sigma$-invariant subplane of order $3$. As $\Fix(\sigma)$ consists of the points of $L$ and contains no quadrangle, $\sigma$ acts on $\pi_0\cong PG(2,3)$ as an element of order $3$ of $PGL(3,3)$. A lift $A\in GL(3,3)$ satisfies $A^3=\pm I$, and replacing $A$ by $-A$ we get $A^3=I$, so $(A-I)^3=0$: $\sigma|_{\pi_0}$ is either an elation of $\pi_0$ or has a single Jordan block, in which case it fixes exactly one point $c$ and one line $\lambda$ of $\pi_0$, with $c\in\lambda$. The fixed points of $\sigma$ lie on $L$ and its fixed lines are $L$ and the lines through $Q$. In the second case, $\lambda\ne L$, since otherwise the $4$ points of $\pi_0$ on $\lambda$ would be fixed; so $\lambda$ passes through $Q$, the only fixed point of $\sigma$ on $\lambda$ is $Q$, hence $c=Q$, and then the four lines of $\pi_0$ through $Q$ are all fixed, a contradiction. So $\sigma|_{\pi_0}$ is an elation of $\pi_0$. Its axis has $4$ fixed points, which lie on $L$, so the axis is $L\cap\pi_0$; its centre lies on $4$ fixed lines of $\pi_0$, at least three of them $\ne L$ and hence through $Q$, so the centre is $Q$.
+
+\emph{From a subplane to a $J$.} The $9$ points of $\pi_0$ off $L$ lie on the three lines $m_1,m_2,m_3\ne L$ of $\pi_0$ through $Q$, three on each, and form three $\sigma$-orbits $O_i\subseteq m_i$. The $9$ lines of $\pi_0$ not through $Q$ form three $\sigma$-orbits $B_1,B_2,B_3$. A line of $B_j$ meets each $m_i$ in a point of $\pi_0$ off $L$, i.e.\ in a point of $O_i$; so the $O_i$ and $B_j$ form a $J$. The two constructions are inverse to each other: the subplane built from this $J$ has the points of $\pi_0$, and conversely the $J$ of the subplane $(S,\Lambda)$ is the one we started from, as the lines of $\Lambda$ not through $Q$ are those of $B_1\cup B_2\cup B_3$.
+\end{proof}
+
+So elations of order $3$ split into two kinds: those with a $\sigma$-invariant subplane $PG(2,3)$ (\emph{E-sub}) and those without (\emph{E-nosub}); the number $x$ of $J$'s is the number of $\sigma$-invariant subplanes of order $3$. (The direction from a $J$ to a subplane is stated without proof by Janko and van Trung \cite{JvT9}, for the quotient structure they call an elation semi-triplane, and used there for planes of order $9$. Their exclusion of elations of order $3$ for $n=12$ \cite{JvT} instead classifies the quotient structure by computer.)
+
+\begin{lemma}\label{o3:cT}
+For three point orbits $T$ in distinct classes, let $c(T)$ be the number of blocks incident with all three. Then $c(T)\le3$. If two blocks $B\ne B'$ of different classes are both incident with the three point orbits of $T$ (Lemma~\ref{o3:net}(b)), then $c(T)\in\{2,3\}$, and $c(T)=3$ if and only if $T$ is part of a $J$.
+\end{lemma}
+\begin{proof}
+Suppose $c(T)\ge4$, with blocks $B_1,\dots,B_4$. By Proposition~\ref{o3:Jsub}, $T$ with $B_1,B_2,B_3$ and $T$ with $B_1,B_2,B_4$ give subplanes $\pi,\pi'$ of order $3$. Both contain the quadrangle formed by two points of each of two orbits of $T$, and a plane of order $3$ is generated by any of its quadrangles (it has no proper subplane, \ref{R:Bruck}); so $\pi=\pi'$. The lines of $\pi$ not through $Q$ are those of $B_1\cup B_2\cup B_3$, so $B_4\in\{B_1,B_2,B_3\}$, a contradiction. The rest is clear.
+\end{proof}
+
+\emph{Derived designs.} Fix a block $b$. For each of the $102$ blocks $b'$ of a class different from that of $b$, the \emph{trace} $b\cap b'$ is the set of the $3$ point orbits incident with both; it is a $3$-subset of the $18$ point orbits incident with $b$.
+
+\begin{lemma}\label{o3:derived}
+\begin{enumerate}[label=(\alph*)]
+\item The $102$ traces on $b$ form a resolvable $2$-$(18,3,2)$ design (repeated blocks allowed), with $17$ parallel classes, one for each block class other than that of $b$.
+\item A trace occurs at most twice, and it occurs twice if and only if it is contained, together with $b$, in a $J$. The traces occurring twice are pairwise distinct as sets and any two of them share at most one point.
+\item For a point orbit $v$ incident with $b$, let $r(v)$ be the number of distinct traces through $v$ that occur twice. Then $17-2r(v)\ge3$, so $r(v)\le7$.
+\end{enumerate}
+The same holds dually for the blocks incident with a fixed point orbit.
+\end{lemma}
+\begin{proof}
+(a) For a block class $R$ different from that of $b$, each point orbit of $b$ is incident with exactly one block of class $R$ (Lemma~\ref{o3:net}(a)), so the six traces of class $R$ partition the $18$ point orbits of $b$. Two point orbits of $b$ lie in different classes and have exactly $3$ common blocks, one of which is $b$; so they lie in exactly $2$ traces.
+(b) A trace $T$ occurring $j$ times is incident with $b$ and $j$ further blocks, so $j+1=c(T)\le3$, with $c(T)=3$ if and only if $T$ is in a $J$ (Lemma~\ref{o3:cT}). Two traces occurring twice that share two point orbits would cover that pair $4>2$ times.
+(c) The point orbit $v$ lies in exactly one trace of each of the $17$ parallel classes. Let $t(v)$ be the number of traces through $v$ occurring once; then $2r(v)+t(v)=17$, so $t(v)$ is odd. A point orbit $w\ne v$ in a repeated trace through $v$ already meets $v$ twice; so the traces through $v$ occurring once cover each of the remaining $17-2r(v)$ point orbits exactly twice. If $t(v)=1$, the two other point orbits of that single trace would be covered only once. Hence $t(v)\ge3$ and $r(v)\le7$.
+\end{proof}
+
+\begin{corollary}\label{o3:xbound}
+A flag of $\mathcal N$ \textup{(}a point orbit and an incident block\textup{)} lies in at most $7$ $J$'s, that is, in at most $7$ $\sigma$-invariant subplanes of order $3$. Each block lies in at most $42$ $J$'s, and the number $x$ of $J$'s satisfies $x\le108\cdot42/3=1512$. If $y$ denotes the number of $3$-sets $T$ with $c(T)=2$, then $3x+y=\binom{108}{2}-18\binom62=5508$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{o3:cT} a $J$ containing $b$ is determined by its trace on $b$, which occurs twice; so the $J$'s through the flag $(v,b)$ correspond to the $r(v)\le7$ repeated traces through $v$, and the $J$'s through $b$ to the at most $18\cdot7/3=42$ repeated traces. Each $J$ contains $3$ blocks. Each of the $5508$ unordered pairs of blocks of different classes has a common $3$-set $T$ with $c(T)\in\{2,3\}$; a $T$ with $c(T)=3$ accounts for $3$ pairs and one $J$, and one with $c(T)=2$ for one pair.
+\end{proof}
+
+\begin{corollary}\label{o3:nocomplete}
+$\mathcal N$ is not \emph{completely sub}: there are two blocks of different classes that do not lie in a common $J$ (i.e.\ $y>0$). In fact every block $b$ meets at least $3$ other blocks in traces that occur only once on $b$.
+\end{corollary}
+\begin{proof}
+For a point orbit $v$ of $b$, Lemma~\ref{o3:derived}(c) gives $t(v)\ge3$ traces through $v$ occurring once. (Directly: if $y=0$, every trace on $b$ occurs exactly twice, and the distinct traces form a $2$-$(18,3,1)$ design, a Steiner triple system on $18$ points, which does not exist since $18\not\equiv1,3\pmod6$.)
+\end{proof}
+
+\begin{remark}\label{o3:Etwins}
+The transvections of order $3$ of $PG(2,9)$ and $PG(2,27)$ are completely sub: every pair of blocks of different classes lies in a $J$ (the $J$'s number $108$ and $9477$ respectively, and every $c(T)$ equals $3$; two independently written scripts, not in the repository). This reflects that in $PG(2,3^e)$ two point orbits in different classes span a subplane $PG(2,3)$ over the prime field. In these planes $n-1=q-1$ is even, and $r(v)=(q-1)/2$, $t(v)=0$. So Corollary~\ref{o3:nocomplete}, which rests on the parity of $n-1=17$, distinguishes $n=18$ from these twins: for $n=18$, an elation of order $3$ is either E-nosub ($x=0$) or E-sub with $0<x\le1512$ and $y>0$, and neither has a Desarguesian twin.
+\end{remark}
+
+\begin{remark}\label{o3:nosub}
+Type E-nosub is equivalent to: for every block and every point orbit, the derived design of Lemma~\ref{o3:derived} is simple. This is not excluded by the local conditions: a simple resolvable $2$-$(18,3,2)$ design exists, for instance on $\mathbb Z_{17}\cup\{\infty\}$ the development modulo $17$ of the base blocks $\{\infty,0,16\}$, $\{14,3,11\}$, $\{5,12,10\}$, $\{7,6,4\}$, $\{13,1,9\}$, $\{2,15,8\}$, which partition the $18$ points (checked by two short scripts: $102$ distinct blocks, every pair covered twice). With $x=0$ the global counts ($\sum_Tc(T)$, $\sum_T\binom{c(T)}2=5508$) are also consistent. We have not found a contradiction in either the E-sub or the E-nosub case.
+\end{remark}
+
+\subsection{Collineations fixing only a flag}\label{sec:o3:F1}
+
+Let $t$ be of type F$_1$, fixing exactly the point $Q$ and the line $\ell$, $Q\in\ell$. A point $P\notin\ell$ is not fixed and the line $QP\ne\ell$ is not fixed, so $P,tP,t^2P$ lie on the three distinct lines of the $t$-orbit $M$ of $QP$. Hence the $18$ lines $\ne\ell$ through $Q$ form $6$ orbits $M_1,\dots,M_6$ of length $3$, and the $324$ points off $\ell$ form $108$ orbits of length $3$; each such orbit meets each line of its orbit $M$ in one point, so each $M_i$ carries $18$ point orbits (in bijection with the $18$ points $\ne Q$ of any line of $M_i$). Dually, $\ell\setminus\{Q\}$ consists of $6$ orbits $\rho_1,\dots,\rho_6$ of length $3$, and the $324$ lines not through $Q$ form $108$ orbits, $18$ for each $\rho_j$ (the line orbit $\{\lambda,t\lambda,t^2\lambda\}$ meets $\ell$ in the three points of an orbit $\rho_j$).
+
+For a point orbit $X$ and a line orbit $\Lambda$ off the flag let $a_{X\Lambda}$ be the number of points of $X$ on a line of $\Lambda$, which equals the number of lines of $\Lambda$ through a point of $X$.
+
+\begin{lemma}[Triangle lemma]\label{o3:triangle}
+$a_{X\Lambda}\in\{0,1,2\}$. For each point orbit $X$ off $\ell$ there is exactly one line orbit $\mathcal L(X)$ with $a_{X\mathcal L(X)}=2$, namely the orbit of the sides of the triangle $P,tP,t^2P$ \textup{(}$P\in X$\textup{)}; dually, each line orbit $\Lambda$ not through $Q$ has exactly one point orbit with $a=2$, the orbit of the vertices of the triangle $\lambda,t\lambda,t^2\lambda$. The map $X\mapsto\mathcal L(X)$ is a bijection between the $108$ point orbits off $\ell$ and the $108$ line orbits not through $Q$.
+\end{lemma}
+\begin{proof}
+If $P,tP,t^2P$ lay on a line $\lambda$, then $t\lambda$ would contain $tP,t^2P$, so $t\lambda=\lambda$, a fixed line $\ne\ell$; impossible. So $P,tP,t^2P$ form a triangle and $a_{X\Lambda}\le2$. The line $PtP$ does not pass through $Q$ (as $P$ and $tP$ lie on different lines through $Q$), and $t(Pt^2P)=tP\,P$, so the two sides through $P$ lie in one orbit $\mathcal L(X)$, the orbit of the three sides. Now fix $P\in X$; a line through $P$ other than $PQ$ contains a second point of $X$ only if it is $PtP$ or $Pt^2P$. Since $a_{X\Lambda}$ lines of $\Lambda$ pass through $P$, each with $a_{X\Lambda}$ points of $X$, we get $\sum_\Lambda a_{X\Lambda}(a_{X\Lambda}-1)=2$, so $a=2$ occurs exactly once. The dual statement is proved in the same way. Finally, for $\lambda=PtP$ we have $\lambda\cap t\lambda=PtP\cap tP\,t^2P=tP$, so the vertex orbit of $\mathcal L(X)$ is $X$; hence the two maps are inverse to each other.
+\end{proof}
+
+\begin{lemma}[Block structure]\label{o3:blocks}
+Order the point orbits off $\ell$ by their class $M_i$ and the line orbits not through $Q$ by their class $\rho_j$, so that $A=(a_{X\Lambda})$ is a $6\times6$ array of $18\times18$ blocks $A_{M\rho}$. Fix $m\in M$ and $R\in\rho$, index the rows of $A_{M\rho}$ by the $18$ points $P\ne Q$ of $m$ and the columns by the $18$ lines $\ne\ell$ through $R$, and put $\beta_i(P)=R\vee t^iP$ $(i=0,1,2)$. Then each $\beta_i$ is a bijection, and
+\[
+A_{M\rho}=\Pi(\beta_0)+\Pi(\beta_1)+\Pi(\beta_2),
+\]
+where $\Pi(\beta)$ is the permutation matrix of $\beta$. In particular all row and column sums of $A_{M\rho}$ are $3$. The number of entries $2$ in $A_{M\rho}$ is $n_{M\rho}=\#\{P\in m\setminus\{Q\}:(P\vee tP)\cap\ell\in\rho\}$, and $\sum_\rho n_{M\rho}=\sum_M n_{M\rho}=18$. Moreover
+\[
+AA^\top=18I+3J-I_6\otimes J_{18},\qquad A^\top A=18I+3J-I_6\otimes J_{18}.
+\]
+\end{lemma}
+\begin{proof}
+As $P$ runs over $m\setminus\{Q\}$, $t^iP$ runs over $t^im\setminus\{Q\}$, and each line $\ne\ell$ through $R$ meets $t^im$ in exactly one point, not on $\ell$; so $\beta_i$ is a bijection. For $P\in X$ and a line $\lambda\ni R$ in $\Lambda$, $a_{X\Lambda}=|\lambda\cap X|=\#\{i:t^iP\in\lambda\}=\#\{i:\beta_i(P)=\lambda\}$. By Lemma~\ref{o3:triangle} the entry $2$ in the row of $X$ lies in the column of $\mathcal L(X)$, the orbit of $PtP$, which belongs to the class of the orbit of $(P\vee tP)\cap\ell$. For the Gram matrix, fix $P\in X$: the lines through $P$ not through $Q$ are $18$, and they cover each point of an orbit $Y\ne X$ not on $PQ$ once, and $P$ itself $18$ times; $Y$ has $3$ points off $PQ$ if $Y$ is in a different class, $2$ if $Y\ne X$ is in the same class, and $X$ contributes $18+2$. This gives $3$, $2$, $20$, as stated. The dual computation gives $A^\top A$.
+\end{proof}
+
+The Gram identity has eigenvalues $324$, $0$ (multiplicity $5$) and $18$ (multiplicity $102$), so $A$ has rank $103$, with left kernel spanned by the vectors $(e_M-e_{M'})\otimes\mathbf 1$. The identity is a consequence of the permutation structure of Lemma~\ref{o3:blocks} and gives no constraint on the individual $n_{M\rho}$.
+
+\begin{remark}\label{o3:F1twin}
+In the twins $PG(2,9)$ and $PG(2,27)$ (a regular unipotent element, $t(x,y)=(x+y,y+1)$ in affine coordinates with $Q$ the horizontal direction), the point $(P\vee tP)\cap\ell$ depends only on the line $QP$, so the $(q/3)\times(q/3)$ matrix $N=(n_{M\rho})$ is $q$ times a permutation matrix (also checked by two independently written scripts). Whether $N$ is $18$ times a permutation matrix for $n=18$ is open.
+\end{remark}
+
+\subsection{Conditions that are satisfied}\label{sec:o3:sat}
+The following necessary conditions hold for the types in question and give no contradiction.
+\begin{itemize}
+\item \emph{Hughes' parity condition} (Lemma~\ref{par9}): the numbers of orbits of length $3$, $110$, $108$, $110$, $112$, $114$ (Table~\ref{o3:tab}), are even.
+\item \emph{Type E, rational condition.} $\mathcal N\mathcal N^\top=18I+3(J-I_{18}\otimes J_6)$ has eigenvalues $324$, $0$ (multiplicity $17$, vectors constant on each point class with sum $0$) and $18$ (multiplicity $90$), so $\mathcal N$ is singular of rank $91$ ($k^2=v\lambda_2$), and the same holds for $\mathcal N^\top\mathcal N$ with the block classes. Let $V_0$, $V_0'$ be the two kernels. Then $\mathcal N^\top$ is an isometry from $\mathbb Q^{108}/V_0$ with the form $\mathcal N\mathcal N^\top$ onto $V_0'^{\perp}$ with the standard form. Writing both in the Witt--Grothendieck ring of $\mathbb Q$, the first is $\langle3\rangle+108\langle2\rangle-18\langle3\rangle$ and the second is $108\langle1\rangle-18\langle6\rangle+\langle3\rangle$; they are equal, since $\langle2,2\rangle\cong\langle1,1\rangle$ and $\langle6,6\rangle\cong\langle3,3\rangle$. So the rational condition is satisfied. For the $C_3$-labelling $W$, the matrix $3\,(I_{54}\otimes\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right))$ satisfies $WW^*=18I$ if the support condition is ignored, so the Hermitian condition over $\mathbb Q(\omega)$ is empty as well.
+\item \emph{Type E, the class-regular case.} Suppose the orbits in each class can be numbered so that all $P_{mR}$ lie in $\rho(G)$, where $\rho$ is the regular permutation representation of a group $G$ of order $6$; write $P_{mR}=\rho(g_{mR})$. Since $\sum_{g\in G}\rho(g)=J$, the condition of Lemma~\ref{o3:net} says that for $m\ne m'$ the $18$ elements $g_{mR}g_{m'R}^{-1}$ cover each element of $G$ exactly $3$ times, i.e.\ $(g_{mR})$ is a generalized Hadamard matrix $GH(6,3)$ over $G$. Both groups of order $6$ have a homomorphism $\varepsilon$ onto $\{\pm1\}$, and $(\varepsilon(g_{mR}))$ is then a Hadamard matrix of order $18$, which does not exist. So this case is excluded; the general case is not.
+\item \emph{Type E, ternary rank.} $\mathcal N\mathcal N^\top\equiv0\pmod3$, so the row space of $\mathcal N$ over $\mathbb F_3$ is totally isotropic and $\mathrm{rank}_3\mathcal N\le54$. Over the localization of $\mathbb Z[\omega]$ at $\pi=1-\omega$ we have $18=2\omega\pi^4$ with $2\omega$ a unit, so $W^*=\pi^4u\,W^{-1}$ with $u$ a unit; hence the exponents $e_i\in\{0,\dots,4\}$ of the Smith normal form of $W$ satisfy $\{e_i\}=\{4-e_i\}$ as multisets, and $\#\{e_i=0\}=\mathrm{rank}_3\mathcal N$ since $W\equiv\mathcal N\pmod\pi$. This allows every value $\mathrm{rank}_3\mathcal N\le54$.
+\item \emph{Type F$_1$, rational conditions.} Let $\hat A$ be the $114\times114$ matrix of the entries $a$ between the non-trivial point orbits ($\rho_1,\dots,\rho_6$ and the $108$ orbits off $\ell$) and the non-trivial line orbits ($M_1,\dots,M_6$ and the $108$ orbits not through $Q$). Then $\hat A\hat A^\top=18I+3J-3(J_6\oplus0)$, with determinant $18^{114}$, a square. For the characters of order $3$ the condition of Hughes \cite{HugTAMS} concerns a Hermitian form over $\mathbb Q(\omega)$ of dimension $114$ multiplied by $18$; as $18^{114}$ is a norm, it is empty \cite{Lan35}. For the trivial character the orbit matrix gives $18D+dd^\top\cong D$ over $\mathbb Q$, with $D=\mathrm{diag}(1,3^{114})$ (orbit lengths) and $d=D\mathbf 1$. Splitting off $\mathbf 1$ (both forms take the value $343\cdot19^2$, resp.\ $343$, on it) reduces this to $18D_W\cong D_W$ for a form $D_W$ of dimension $114$ and determinant $7$ modulo squares; by $c(aq)=c(q)\,(a,a)^{m(m-1)/2}(a,\det q)^{m-1}$ ($m=114$) this is $(18,-7)_p=1$ for all $p$, which holds as $(18,-7)_p=(2,-7)_p$, $-7\equiv1\pmod8$ and $(2/7)=1$.
+\item \emph{Type F$_1$, ternary rank.} Every entry of $\hat A\hat A^\top$ is divisible by $3$, so $\mathrm{rank}_3\hat A\le57$. Over $\mathbb F_3$, $(t-1)^2=1+t+t^2$, so $(t-1)^2C$, for the ternary code $C$ spanned by the lines of $\Pi$, is spanned by the sums of the line orbits; these vanish for the fixed line $\ell$, and are otherwise given by the columns of $\hat A$ (the value at $Q$ is $0$ or $3$). Hence the number of Jordan blocks of size $3$ of $t$ on $C$ is $\mathrm{rank}_3\hat A\le57$.
+\item \emph{Twins.} Types E and F$_1$ occur in $PG(2,9)$ and $PG(2,27)$, and type S in $PG(2,27)$ (Remark~\ref{o3:twins}); so any argument that excludes them must use data of $n=18$ not shared by these planes, such as Corollary~\ref{o3:nocomplete}.
+\end{itemize}
+
+
 \section{Limits of arithmetic methods}\label{sec:limits}
 For the single collineations of prime order $5$, $7$ and $19$ we tried the usual arithmetic tools: rational (Hasse--Minkowski) conditions, characters and group rings, Smith forms over the $2$-adic and $3$-adic integers, binary and ternary codes, and multipliers. None of them excludes any of the three cases. This section records what can be proved (Section~\ref{sec:lim:prop}), an observation that explains part of the failure (Section~\ref{sec:lim:twins}), and a reformulation of the case of order $19$ (Section~\ref{sec:lim:19}). Nothing here is used elsewhere in the paper. The remarks are heuristic and are not stated as theorems. The proofs in Section~\ref{sec:lim:prop} were re-derived independently by a separate agent. The computations mentioned in Sections~\ref{sec:lim:twins} and~\ref{sec:lim:19} were made with short scripts that are not part of the repository.
 
@@ -1085,6 +1288,7 @@ In $PG(2,4)$ with $C_5$ and $PG(2,16)$ with $C_{17}$, $2$ is a multiplier. Witho
 \bibitem{HugTAMS} D.\,R. Hughes, Collineations and generalized incidence matrices, \emph{Trans.\ Amer.\ Math.\ Soc.} 86 (1957) 284--296.
 \bibitem{JvT} Z. Janko and Tran van Trung, Projective planes of order $12$ do not possess an elation of order $3$, \emph{Studia Sci.\ Math.\ Hungar.} 16 (1981) 115--118.
 \bibitem{JvT82} Z. Janko and Tran van Trung, The full collineation group of any projective plane of order $12$ is a $\{2,3\}$-group, \emph{Geom.\ Dedicata} 12 (1982) 101--110.
+\bibitem{JvT9} Z. Janko and Tran van Trung, Determination of projective planes of order $9$ with a non-trivial perspectivity, \emph{Studia Sci.\ Math.\ Hungar.} 16 (1981) 119.
 \bibitem{K17} Y. Kobayashi, A projective plane of order $18$ admits no collineation of order $17$ (computer-assisted), preprint, \url{https://github.com/yudaikobayashi/finite-projective-plane-order-18}.
 \bibitem{LTS89} C.\,W.\,H. Lam, L. Thiel and S. Swiercz, The non-existence of finite projective planes of order $10$, \emph{Canad.\ J.\ Math.} 41 (1989) 1117--1123.
 \bibitem{SW} Y. Kobayashi, Small words in the binary code of a projective plane of order $18$, preprint, \url{https://github.com/yudaikobayashi/plane18-small-words}.
@@ -1095,6 +1299,7 @@ In $PG(2,4)$ with $C_5$ and $PG(2,16)$ with $C_{17}$, $2$ is a multiplier. Witho
 \bibitem{GOON} O.\,W. Gnilke, P. \'O Cath\'ain, O. Olmez and G. Nu\~nez Ponasso, Invariants of quadratic forms and applications in design theory, preprint, arXiv:2308.06008.
 \bibitem{HW26} Z. He and J. Wu, Nonexistence results and constructions for signed difference sets, preprint, arXiv:2608.22936, 2026.
 \bibitem{Lan35} W. Landherr, \"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper, \emph{Abh.\ Math.\ Sem.\ Univ.\ Hamburg} 11 (1935) 245--248.
+\bibitem{Ser79} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979.
 \bibitem{Moo} G.\,E. Moorhouse, \emph{Incidence Geometry}, lecture notes, University of Wyoming, \url{http://ericmoorhouse.org/handouts/Incidence_Geometry.pdf}.
 \bibitem{PS75} V. Pless and N.\,J.\,A. Sloane, On the classification and enumeration of self-dual codes, \emph{J.\ Combin.\ Theory Ser.\ A} 18 (1975) 313--335.
 \bibitem{PF04} D. Peng and P. Fan, Lower bounds on the Hamming auto- and cross correlations of frequency-hopping sequences, \emph{IEEE Trans.\ Inform.\ Theory} 50 (2004) 2149--2154.
