@@ -624,7 +624,7 @@ Computation: two independent programs. The first lists, for each representative,
 The results of this section do not change Theorem~\ref{main}; each settles part of one of the open cases. The hand proofs were re-checked by a separate agent, and each computation was done by two independently written programs unless stated otherwise. The programs are in the directory \texttt{code/} of the repository of this paper.
 
 \subsection{Groups of order $27$}
-By Theorem~\ref{s33} a $3$-group of collineations has order at most $27$. We do not have a complete treatment of order $27$; here are three exclusions.
+By Theorem~\ref{s33} a $3$-group of collineations has order at most $27$. We do not have a complete treatment of order $27$; here are four exclusions and a reduction.
 
 \begin{lemma}\label{subexp3}
 Let $P$ be a $3$-group of collineations and $w\in Z(P)$ an element of order $3$ of subplane type. Then the kernel of the action of $P$ on $\pi=\mathrm{Fix}(w)$ is $\langle w\rangle$, $P/\langle w\rangle$ is isomorphic to a subgroup of a Sylow $3$-subgroup of $PGL(3,3)$, and $P$ has exponent $3$. If $P$ is abelian, it is elementary abelian of order at most $27$. In particular a collineation group $C_9\times C_3$ contains no element of subplane type.
@@ -663,6 +663,45 @@ Hence $9=3+3+\#\{m:M_1(m)=M_2(m)\}$, where $m$ runs over the $12$ lines of $\bet
 \emph{(5)} For each of the $12$ lines $m$, the three sets $M_1(m),M_2(m),M_3(m)$ take only two values, so at least one of the three pairs agrees. Summing over $m$, the number of agreeing pairs is at least $12$, but by (4) it is $3+3+3=9$. The dual statement follows by duality.
 \end{proof}
 An orbit-matrix model (CP-SAT, all equations~\eqref{eq:star} and their duals between orbits) is also infeasible for the configuration of Proposition~\ref{viiiA} (\texttt{code/order27/}, a single implementation); for the configuration in which $\bar P$ fixes points of $A$ and lines of $B$ it is feasible, so orbit counting alone does not settle that case. The script \texttt{check\_C.py} lists the element orders of $PGL(3,3)$ ($1,2,3,4,6,8,13$); in particular its $3$-subgroups have exponent $3$, as used in Lemma~\ref{subexp3}.
+
+The last two results concern groups of order $27$ and exponent $3$ without a central elation. We use the notation introduced before Lemma~\ref{flagtab}; for a subgroup $H$ of order $3$ we write $f_A(H)$, $f_B(H)$, $\phi(H)$, $\phi^*(H)$ for the common values on its non-identity elements.
+
+\begin{proposition}\label{c33noel}
+A collineation group $P\cong C_3^3$ contains an elation.
+\end{proposition}
+\begin{proof}
+Suppose not. If every element $\ne1$ of $P$ were of subplane type, Burnside's lemma for a subgroup of order $9$ would give $9\mid343+8\cdot13=447$. So some $z\in P$ is of flag type, with centre $Q$ and axis $\ell$; $P$ is abelian, so it fixes $Q$ and $\ell$. As in the proof of Proposition~\ref{noF2}(a), $P$ acts faithfully on $A$ and on $B$. By Lemma~\ref{flagtab}, each subgroup $H$ of order $3$ has $(f_A,f_B)(H)$ one of $(3,3)$, $(j,j)$ with $j\in\{0,6,12\}$, $(6,0)$, $(12,0)$, $(0,6)$, $(0,12)$, with $\phi(H)=9,0,0,0,f_B,f_B$ and $\phi^*(H)=9,0,f_A,f_A,0,0$ respectively.
+
+\emph{The $P$-set $A$.} Identify the subgroups of order $3$ and $9$ of $P$ with the points and lines of $PG(2,3)$. As $P$ is abelian, all points of an orbit have the same stabilizer. Let $A$ have $\alpha$ fixed points, $\beta$ orbits of length $3$ with stabilizers $M_1,\dots,M_\beta$ (lines, possibly repeated) and $\delta$ orbits of length $9$ with stabilizers $H_1,\dots,H_\delta$. Then $\alpha+3\beta+9\delta=18$ and
+\[
+f_A(H)=\alpha+3r(H)+9s(H)\in\{0,3,6,12\},\qquad r(H)=\#\{i:H\le M_i\},\ s(H)=\#\{j:H_j=H\}.
+\]
+Faithfulness excludes $\alpha=18$ and $\alpha=15$ (then $M_1$ acts trivially). If $\alpha=12$, then $f_A\ge15$ on $M_1$. If $\alpha=9$, then $f_A(H)=12$, i.e.\ $r(H)=1$ and $s(H)=0$, for all $13$ points $H$, so $\delta=0$ and $\beta=3$; but three lines cover at most $12$ points. If $\alpha=6$, then $r+3s\in\{0,2\}$, so $s=0$, $(\beta,\delta)=(4,0)$, and each point of $M_1$ lies on exactly one of $M_2,M_3,M_4$; this is impossible, as a line equal to $M_1$ leaves the other two lines to avoid $M_1$, and otherwise these three lines meet $M_1$ in at most $3$ points. If $\alpha=3$, then $r+3s\in\{0,1,3\}$. For $(\beta,\delta)=(2,1)$ a point of $M_1\cap M_2$ has $r=2$. For $(\beta,\delta)=(5,0)$, counting pairs gives $\sum_Hr(H)(r(H)-1)=20+6e$, where $e$ is the number of pairs $i<j$ with $M_i=M_j$; since $r(r-1)\in\{0,6\}$, this is impossible.
+
+So $\alpha=0$ and $r+3s\in\{0,1,2,4\}$. If $\delta=2$, then $f_A(H_1)\in\{9,18\}$. If $\delta=1$, then $\beta=3$, $r(H_1)=1$ and $r\le2$ elsewhere, so $M_1,M_2,M_3$ form a triangle with $H_1$ on a side but not a vertex: type III below. If $\delta=0$, then $\beta=6$ and $r\in\{0,1,2,4\}$. A line of multiplicity $m\ge3$ in $(M_i)$ would need $r=4$ on its $4$ points, which the other $6-m$ lines, each meeting it in at most one point, cannot achieve. Let $e$ be the number of lines of multiplicity $2$ and $x_t=\#\{H:r(H)=t\}$. From $\sum x_t=13$, $\sum tx_t=24$ and $\sum t(t-1)x_t=30+6e$,
+\[
+x_1=8x_4-6-6e,\qquad x_2=15+3e-6x_4,\qquad x_0=4-3x_4+3e.
+\]
+If $e=0$, then $x_4=1$: four lines pass through a point $p$, so they are all the lines through $p$, and the other two lines meet in a point with $r\ge3$, which is $p$ or lies on a line through $p$. If $e=2$, then $x_4=3$; let $L,L'$ be the double lines and $N_1,N_2$ the single ones. The point $L\cap L'$ has $r=4$, so $N_1,N_2$ avoid it, and a point of $N_i\cap L$ has $r\in\{3,4\}$, hence $r=4$, so $N_1$ and $N_2$ meet $L$ in the same point. Then they meet $L'$ in two distinct points, which have $r=3$. If $e=1$, then $x_4=2$; if $e=3$, the three double lines are not concurrent (that would give $r=6$), so they form a triangle and $x_4=3$. Hence the distribution of $f_A$ over the $13$ subgroups of order $3$ is one of
+\[
+\text{I: }0^1\,3^4\,6^6\,12^2,\qquad\text{II: }0^4\,6^6\,12^3,\qquad\text{III: }0^4\,3^5\,6^3\,12^1,
+\]
+and II occurs only for $\alpha=\delta=0$, i.e.\ with all orbits of length $3$. Dually the same holds for $f_B$.
+
+\emph{Matching $A$ and $B$.} By Lemma~\ref{flagtab}, $f_A(H)=3$ if and only if $f_B(H)=3$, so $A$ and $B$ have the same type ($4$, $0$, $5$ values $3$). Burnside's lemma for $P$ on $X$ gives $27\mid324+2\sum_H\phi(H)$, i.e.\ $27\mid\Sigma=\sum_H\phi(H)=9n_S+\sum_{f_A(H)=0}f_B(H)$, where $n_S$ is the number of $H$ of subplane type. For type I, $\Sigma=36+f_B(H)$ with $f_B(H)\in\{0,6,12\}$. For type III, $\Sigma=45+\sum f_B(H)$ over four $H$ with $f_B(H)\in\{0,6,12\}$; we need this sum to be $36$, but in type III only one $H$ has $f_B(H)=12$, so the sum is at most $30$. For type II, $6\mid\Sigma\le4\cdot12$, so $\Sigma=0$, i.e.\ $f_A(H)=0$ implies $f_B(H)=0$; dually ($X^*$) the converse holds. So every $H$ has type $(0,0)$, $(6,6)$ or $(12,12)$, $P$ acts semiregularly on $X$ and $X^*$, and $|P_a|=|P_m|=9$ for all $a\in A$, $m\in B$. This contradicts Lemma~\ref{m4}.
+\end{proof}
+
+\begin{proposition}\label{heis2}
+Let $P\cong3^{1+2}_+$ be a collineation group whose centre $Z=\langle\zeta\rangle$ is generated by an element of flag type, with centre $Q$ and axis $\ell$, which is not an elation. Then $P$ contains no elation, $A\cong P/T_1\sqcup P/T_2$ and $B\cong P/S_1\sqcup P/S_2$ with $T_i,S_i$ non-central of order $3$, $\zeta$ fixes only $Q$ and $\ell$, and one of the following holds:
+\begin{enumerate}[label=(\roman*)]
+\item\textup{(S3)} $T_1,T_2,S_1,S_2$ lie in one class $\mathcal C$; the elements of the subgroups in $\mathcal C$ have type $(6,6)$, and all other elements $\ne1$ type $(0,0)$;
+\item\textup{(H2)} $T_1\not\sim T_2$, $\{S_1,S_2\}$ meets the same two classes, the elements of the subgroups in these classes are of subplane type, and all other elements $\ne1$ have type $(0,0)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$P$ fixes $Q$ and $\ell$. The argument of Proposition~\ref{noF2}(a) shows that $P$ contains no elation and acts faithfully on $A$ and $B$. An orbit on $A$ has length at most $18$, so it is $P/P$, $P/M$ with $|M|=9$ (then $M\supseteq Z$ by Lemma~\ref{g27}(a)), $P/Z$, or $P/T$ with $T$ non-central. The element $\zeta$ fixes all points of the first three and none of the last (Lemma~\ref{g27}(c)). So $f_A(\zeta)=18-9c$, where $c$ is the number of orbits of the form $P/T$; by Lemma~\ref{flagtab} and faithfulness $f_A(\zeta)\in\{0,3,6,12\}$, so $c=2$, $f_A(\zeta)=0$ and $A\cong P/T_1\sqcup P/T_2$. Dually $B\cong P/S_1\sqcup P/S_2$ and $f_B(\zeta)=0$. By Lemma~\ref{g27}(c), a non-central element $t$ has $f_A(t)=3\cdot\#\{i:T_i\sim\langle t\rangle\}$: if $T_1\sim T_2$, then $f_A=6$ on the class of $T_1$ and $0$ elsewhere; otherwise $f_A=3$ on the classes of $T_1$ and $T_2$ and $0$ elsewhere. The same holds for $f_B$. Since $f_A=3$ if and only if $f_B=3$ (Lemma~\ref{flagtab}), either $T_1\sim T_2$ and $S_1\sim S_2$, or both pairs meet the same two classes; the latter is (ii). In the former case, if $S_1\not\sim T_1$, the $6$ elements of the class of $S_1$ have type $(0,6)$ and $\phi=6$, all other elements have $\phi=0$, and Burnside's lemma on $X$ gives $27\mid324+36$, which is false. So $S_1\sim T_1$, which is (i).
+\end{proof}
+The hand proofs of Propositions~\ref{c33noel} and~\ref{heis2} were re-checked by a separate agent and agree with computations: \texttt{screen.py} (\texttt{code/order27/}) leaves exactly the configurations S3 ($4$ ways, one for each class) and H2 ($6$ ways, one for each pair of classes) in the situation of Proposition~\ref{heis2}; \texttt{list\_A.py} finds that the faithful $C_3^3$-sets of size $18$ with $f_A\in\{0,3,6,12\}$ have exactly the types I, II, III, with $702$, $234$ and $1404$ members; and \texttt{case2\_c33.py} finds that the only pairs $(A,B)$ for $C_3^3$ satisfying Burnside's lemma on $X$ and $X^*$ are the $234$ pairs of type (II,II) with all elements of type $(0,0)$, $(6,6)$, $(12,12)$, excluded by Lemma~\ref{m4} (single implementations).
 
 \subsection{Collineations of order $19$}
 Let $\sigma$ be a collineation of order $19$, with $\mathrm{Fix}(\sigma)=(P,\ell)$ (Proposition~\ref{prop:fixed}(b)). The point orbits are $\{P\}$, $\ell$ and $17$ orbits $O_1,\dots,O_{17}$ of length $19$; the line orbits are $\{\ell\}$, the pencil of $P$, and $17$ orbits $L_1,\dots,L_{17}$. Let $K_{kj}=|m\cap O_k|$ for $m\in L_j$. Each line through $P$ meets each $O_k$ in one point, each line of $L_j$ meets $\ell$ in one point, and the standard orbit counting gives
