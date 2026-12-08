@@ -39,4 +39,10 @@ Expected:
 
 The impl1 entry counts (54643 / 30660 after `genB.py`, 173 / 8112 after `filt.py`) depend on its choice of representatives; `filtV.py` reduces them to the same 4901 / 668 and 13 / 80 structural orbits. impl1 finds 7 classes for Z9 (general isomorphism) and 80 for Z3^2; the 7 classes lie in the 13 orbits. The maximal clique is the same without (F4). Positive controls: the 13 columns of a random `F` with (F1) are recovered as a 13-clique.
 
-Data (`data/`): `surv_Z9.json`, `surv_Z3.json` (the 13 and 80 surviving orbits with their invariants), `crit_*.jsonl` (criterion per orbit and side: numbers of 9-sets, partitions, edges, maximal clique), `C_Z9.json`, `C_Z3^2.json` (impl1 classes with the same data).
+Proposition `o5Q` (Hasse invariants, not used in the theorem) on the 7 + 80 classes, both sides, using `../criterion/hasse/qv.py`; also prints `v_3(det A)`:
+
+    python qsym.py                                # -> data/qsym.json (about 15 s)
+
+Expected: excluded by `o5Q` 5 of 7 (Z9) and 54 of 80 (Z3^2); the 28 remaining classes have at least 39 9-sets and 13 partitions on both sides; `v_3(det A) >= 28` everywhere.
+
+Data (`data/`): `surv_Z9.json`, `surv_Z3.json` (the 13 and 80 surviving orbits with their invariants), `crit_*.jsonl` (criterion per orbit and side: numbers of 9-sets, partitions, edges, maximal clique), `C_Z9.json`, `C_Z3^2.json` (impl1 classes with the same data), `qsym.json` (output of `qsym.py`).
