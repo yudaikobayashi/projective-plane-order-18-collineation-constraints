@@ -33,3 +33,12 @@ Expected (13 is needed):
 | entry 20 t, d | 3 | 1 | 0 | 1 |
 
 The numbers are the same without (F4). `det A` (impl2 output) is non-zero in all cases. Positive controls: the 13 columns of the random `F` are recovered as a 13-clique and the recovered agreement matrix equals `A`.
+
+## Rational condition (Proposition `o5Q`)
+
+`hasse/qv.py` checks `A (+) 3(I+J)_12 ~ I_39` over Q (exact LDL^T, Hilbert symbols, Hasse invariant `c_p = prod_{i<j} (a_i,a_j)_p`); requires numpy, sympy. Run from any directory, each a few seconds:
+
+    python hasse/qv.py K        # Gram of the basis of K is 3(I+J)_12; controls F1, F2
+    python hasse/qv.py ctrl 1   # positive controls (impl1/ctrlF*.npy and random F): no failing prime
+    python hasse/qv.py z9z3     # classes 0, 1 fail at {2, 3} on both sides; classes 2, 3 pass
+    python hasse/qv.py s1       # all 29 entries of z9good.json fail on both sides (an even number of primes)
