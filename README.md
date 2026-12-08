@@ -6,20 +6,21 @@
 **Main result.** If a projective plane Π of order 18 exists, then Aut Π is one of the following:
 
 - a 3-group of order at most 3^3 and exponent at most 9;
-- C5 or C15;
+- C5;
 - C7, or C7 ⋊ C3 (whose elements of order 3 fix exactly one point);
 - C19.
 
-In particular every collineation has order 1, 3, 5, 7, 9, 15 or 19.
+In particular every collineation has order 1, 3, 5, 7, 9 or 19.
 
-The computer-assisted steps are: no collineation of order 17 ([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², an enumeration of admissible permutation groups (used for the bound 3^3), and no collineation of order 27. Each was done with at least two independently written programs; code and data are in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words). Everything else is by hand.
+The computer-assisted steps are: no collineation of order 17 ([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², the group C15 (code in `code/order5/c15B`, `code/order5/c15C`), an enumeration of admissible permutation groups (used for the bound 3^3), and no collineation of order 27. Each was done with at least two independently written programs (for C15 with one exception: the lifting of the top layer, one program in Python and a C port); code and data are in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words). Everything else is by hand.
 
-**Open cases.** Single collineations of order 5, 7 and 19; C15 (two types of its element of order 3); C7 ⋊ C3 (one type); three types of elements of order 9.
+**Open cases.** Single collineations of order 5, 7 and 19; C7 ⋊ C3 (one type); three types of elements of order 9.
 
 - Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`)
 
 ## History
 
+- **2026-12-09.** No collineation group C15 (Theorem c15C, with Theorem c15E for the elation case), so Aut Π ≅ C5 when 5 divides its order. For the element t of order 3 fixing one point: an identity for the top layer of the orbit matrix (Lemma c15Clab), enumeration of that layer (87 classes, two programs), lifting of the other layers with the mod-3 rank and A ⪰ 0 (143216 matrices), then the rational condition and the A⁻¹ clique criterion, with a corank-1 version for 8 singular cases (Proposition o5crit1); this last stage by two independent programs. Code in `code/order5/c15C`.
 - **2026-12-08.** New section on collineations of order 3 (not changing the main theorem): the five possible fixed structures; all open cases except orders 5, 7, 19 and groups of order 27 of exponent 3 reduce to elations and to collineations fixing only a flag; for elations, the invariant subplanes PG(2,3) correspond to the J's of a symmetric transversal design STD_3[18;6], at most 1512 of them and never "completely sub" (unlike PG(2,9), PG(2,27)); for the flag type, a triangle lemma and the block structure of the orbit matrix.
 - **2026-12-08.** Partial results (not changing the main theorem): for order 19, the binary code of the orbit matrix is unique up to equivalence (dimension 8, weight enumerator 1 + 17y^4 + 187y^8 + 51y^12, automorphism group of order 322560), by hand from the absence of invariant hyperovals; for order 5, no reduced invariant code word of weight 28 outside the span of the lines of the fixed subplane (by hand); an elementary second proof of the lemma on groups of order 343 (no characters).
 - **2026-12-07.** Collineations of order 5 (Section 9.3, not changing the main theorem): the extended binary code must contain a σ-invariant word of weight at most 56 outside the span of the lines of the fixed subplane (exact linear algebra plus an exact Farkas certificate, two programs; weight 60 from linear algebra alone); a reduced form of such words and a parity condition linking them to the 27 ternary words; a remark that the pairwise conditions c4 ≤ 2, c5 ≥ 14 alone do not suffice (explicit set of 27 words). Code in `code/order5/word56`, `split_mw`, `conjQ`.
