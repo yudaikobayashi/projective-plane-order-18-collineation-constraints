@@ -1248,7 +1248,20 @@ Consequently, if $\Pi$ has no collineation of order $3$ of type E and none of ty
 For the consequence: by (a)--(d) there are no elements of order $9$, $15$, $27$ and no group $C_7\rtimes C_3$. In Theorem~\ref{main}, case (1) becomes a $3$-group of exponent $3$ and order at most $27$, case (2) becomes $C_5$ (a group $C_{15}$ is cyclic and contains an element of order $15$), case (3) becomes $C_7$, and case (4) is $C_{19}$.
 \end{proof}
 
-More precisely, excluding type E alone removes the elements of order $27$, the case of $C_{15}$ in which the element of order $3$ is an elation (already excluded by Theorem~\ref{c15E}), and the elements of order $9$ whose cube is an elation (by Proposition~\ref{ord9f13} these have $1$ or $7$ fixed points); excluding type F$_1$ alone removes $C_7\rtimes C_3$, the other case of $C_{15}$, and the elements of order $9$ whose cube is of type F$_1$. These are exactly the open cases listed in the introduction other than single collineations of orders $5$, $7$, $19$ and groups of order $27$ of exponent $3$.
+More precisely, excluding type E alone removes the elements of order $27$, the case of $C_{15}$ in which the element of order $3$ is an elation (already excluded by Theorem~\ref{c15E}), and the elements of order $9$ whose cube is an elation (by Proposition~\ref{ord9f13} these have $1$ or $7$ fixed points); excluding type F$_1$ alone removes $C_7\rtimes C_3$, the other case of $C_{15}$, and the elements of order $9$ whose cube is of type F$_1$. These are exactly the open cases listed in the introduction other than single collineations of orders $5$, $7$, $19$ and groups of order $27$ of exponent $3$. The groups of order $27$ are also carried by the two key types:
+
+\begin{corollary}\label{o3:red27}
+\begin{enumerate}[label=(\alph*)]
+\item Every collineation group $P$ of order $27$ has a central element of order $3$ of type E or F$_1$.
+\item If $\Pi$ has no collineation of order $3$ of type E and none of type F$_1$, then every $3$-subgroup of $\mathrm{Aut}\,\Pi$ is $1$, $C_3$ or $C_3^2$, and in a subgroup $C_3^2$ exactly two of the four subgroups of order $3$ are of type F$_7$ and the other two are of type S or F$_{13}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Cubes in $P$ are central: this is clear if $P$ is abelian, and otherwise $P/Z(P)\cong C_3^2$. If $P$ has an element $g$ of order $9$ or $27$, then $g^{|g|/9}$ has order $9$ and its cube is central of type E or F$_1$ by Proposition~\ref{o3:red}(a). So let $P$ have exponent $3$. If $P\cong C_3^3$, it contains an elation by Proposition~\ref{c33noel}, which is central. Otherwise $P\cong3^{1+2}_+$ with $Z(P)=\langle\zeta\rangle$; by Proposition~\ref{o3:types}, $\zeta$ is of type E, of a flag type F$_k$, or of type S. In the second case $\zeta$ fixes only one point and one line by Proposition~\ref{heis2}, so it is of type F$_1$. In the third case let $t\in P\setminus Z(P)$; its conjugacy class is $t\langle\zeta\rangle$, so the six elements of $H=\langle t,\zeta\rangle\cong C_3^2$ outside $\langle\zeta\rangle$ (the classes of $t$ and $t^{-1}$) have the same number $k\in\{1,7,13,19\}$ of fixed points, and Burnside's lemma for $H$ gives $9\mid343+2\cdot13+6k=369+6k$, so $3\mid k$, which is false (as in the proof of Theorem~\ref{s33}(3)).
+
+(b) By Theorem~\ref{s33} a $3$-subgroup has order at most $27$, by (a) not $27$, and by Proposition~\ref{o3:red}(a) it has no element of order $9$. In a subgroup $H\cong C_3^2$ the four subgroups of order $3$ are of types S, F$_{13}$ ($13$ fixed points) or F$_7$ ($7$ fixed points); if $a$ of them are of type F$_7$, Burnside's lemma for $H$ gives $9\mid343+2\,(13(4-a)+7a)=447-12a$, i.e.\ $a\equiv2\pmod3$, so $a=2$.
+\end{proof}
+So, under the hypothesis of (b), the bound ``order at most $27$'' in Proposition~\ref{o3:red} improves to ``order at most $9$''.
 
 \subsection{Elations and symmetric nets}\label{sec:o3:E}
 
