@@ -39,6 +39,6 @@ Python 3 with PySAT (`python-sat`, CaDiCaL 1.9.5) for the SAT scripts.
 ## Expected numbers
 
 - Q: stage 1 (`cf.exe` over 56 x 1008 skeleton pairs, or `gg.exe`): 1,826,165 two-row solutions, 42 star survivors; stage 2: 42/42 fail (`q4_r42.jsonl`, `q4c_r42.jsonl`, `q4h_r42.jsonl`, and the same for r43 = the copy of Q in the matrix r = 4 number 3).
-- S: 433,827,840 skeleton pairs, 18,946,965 two-row solutions, 3992 survivors; 3992/3992 fail (`q4_s4.jsonl`, `q4h_s4.jsonl`).
+- S: 433,827,840 skeleton pairs, 18,946,960 two-row solutions, 3992 survivors; 3992/3992 fail (`q4_s4.jsonl`, `q4h_s4.jsonl`).
 - Classes 72, 39, 93: 419, 205, 476 survivors, all fail (`q4_c72/c39/c93.jsonl`, `q4h_*`).
 - Lemma PT19 (`o19r4cut/status.py`): 56,448 skeleton pairs, 16,865 without a map phi, 1,826,165 maps, feasible pairs per map: {1: 6524, 2: 18}, none with 3 or more.

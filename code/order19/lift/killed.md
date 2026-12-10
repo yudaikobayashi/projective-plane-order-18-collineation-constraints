@@ -34,7 +34,7 @@ Columns, rows (A, r1, r2, B): (3,2,2,3), (3,1,1,0) x2, (1,2,0,1), (1,1,1,1) x2, 
 | 6 | 405, 3404, 4330, 5943, 6648, 10465, 13090, 13091, 13371, 13438, 13441, 13456, 13622, 13625, 13626, 13627, 13629, 13630, 13631, 13632, 13633, 13634 |
 | 7 (partial list) | 13, 15 (both through K^T) |
 
-Stage 1: 4912 x 88,320 = 433,827,840 skeleton pairs, 18,946,965 two-row solutions, 3992 survivors of (Star) in 3976 skeleton pairs.
+Stage 1: 4912 x 88,320 = 433,827,840 skeleton pairs, 18,946,960 two-row solutions, 3992 survivors of (Star) in 3976 skeleton pairs.
 Stage 2: 3992/3992 fail in `o19sub/q4_s4.jsonl` (SAT) and `o19sub/q4h_s4.jsonl` (C).
 
 ## Own 4-row submatrices (stage 1 one program), r = 5
