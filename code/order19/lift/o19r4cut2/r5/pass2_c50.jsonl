@@ -1,0 +1,42 @@
+{"cube": "3:920", "pairing": 10, "tries": [["1", "SURVIVE", 14.3], ["9", "SURVIVE", 152.2], ["10", "dead", 109.5]], "dead": true}
+{"cube": "3:920", "pairing": 6, "tries": [["1", "dead", 353.5]], "dead": true}
+{"cube": "7:672", "pairing": 31, "tries": [["1", "dead", 314.0]], "dead": true}
+{"cube": "7:884", "pairing": 55, "tries": [["1", "dead", 315.5]], "dead": true}
+{"cube": "7:998", "pairing": 41, "tries": [["1", "SURVIVE", 2.9], ["9", "SURVIVE", 64.5], ["10", "dead", 119.9]], "dead": true}
+{"cube": "11:994", "pairing": 71, "tries": [["1", "dead", 292.8]], "dead": true}
+{"cube": "17:584", "pairing": 102, "tries": [["1", "SURVIVE", 2.0], ["9", "SURVIVE", 87.2], ["10", "dead", 107.7]], "dead": true}
+{"cube": "17:584", "pairing": 103, "tries": [["1", "dead", 250.9]], "dead": true}
+{"cube": "19:578", "pairing": 30, "tries": [["1", "SURVIVE", 91.2], ["9", "SURVIVE", 65.4], ["10", "dead", 96.9]], "dead": true}
+{"cube": "19:578", "pairing": 35, "tries": [["1", "dead", 287.9]], "dead": true}
+{"cube": "21:150", "pairing": 93, "tries": [["1", "dead", 293.9]], "dead": true}
+{"cube": "32:872", "pairing": 61, "tries": [["1", "SURVIVE", 8.1], ["9", "SURVIVE", 73.6], ["10", "dead", 97.6]], "dead": true}
+{"cube": "25:40", "pairing": 9, "tries": [["1", "dead", 241.3]], "dead": true}
+{"cube": "34:866", "pairing": 12, "tries": [["1", "SURVIVE", 3.7], ["9", "SURVIVE", 71.7], ["10", "dead", 89.7]], "dead": true}
+{"cube": "38:270", "pairing": 63, "tries": [["1", "dead", 251.4]], "dead": true}
+{"cube": "38:710", "pairing": 52, "tries": [["1", "dead", 279.1]], "dead": true}
+{"cube": "41:144", "pairing": 16, "tries": [["1", "SURVIVE", 3.2], ["9", "SURVIVE", 70.9], ["10", "dead", 95.7]], "dead": true}
+{"cube": "0:927", "pairing": 72, "tries": [["1", "SURVIVE", 54.2], ["9", "SURVIVE", 117.6], ["10", "dead", 81.2]], "dead": true}
+{"cube": "0:927", "pairing": 77, "tries": [["1", "dead", 255.0]], "dead": true}
+{"cube": "2:197", "pairing": 60, "tries": [["1", "dead", 262.0]], "dead": true}
+{"cube": "4:475", "pairing": 34, "tries": [["1", "dead", 254.3]], "dead": true}
+{"cube": "9:999", "pairing": 12, "tries": [["1", "SURVIVE", 2.1], ["9", "SURVIVE", 54.9], ["10", "dead", 107.1]], "dead": true}
+{"cube": "4:475", "pairing": 35, "tries": [["1", "dead", 260.2]], "dead": true}
+{"cube": "11:929", "pairing": 93, "tries": [["1", "dead", 254.5]], "dead": true}
+{"cube": "12:161", "pairing": 41, "tries": [["1", "dead", 248.0]], "dead": true}
+{"cube": "12:215", "pairing": 22, "tries": [["1", "dead", 217.7]], "dead": true}
+{"cube": "12:747", "pairing": 23, "tries": [["1", "dead", 228.9]], "dead": true}
+{"cube": "15:995", "pairing": 33, "tries": [["1", "dead", 218.5]], "dead": true}
+{"cube": "21:49", "pairing": 14, "tries": [["1", "dead", 210.6]], "dead": true}
+{"cube": "25:59", "pairing": 6, "tries": [["1", "SURVIVE", 4.1], ["9", "SURVIVE", 65.9], ["10", "dead", 86.1]], "dead": true}
+{"cube": "34:11", "pairing": 86, "tries": [["1", "dead", 207.2]], "dead": true}
+{"cube": "34:331", "pairing": 64, "tries": [["1", "dead", 220.4]], "dead": true}
+{"cube": "36:435", "pairing": 37, "tries": [["1", "dead", 214.4]], "dead": true}
+{"cube": "40:899", "pairing": 61, "tries": [["1", "dead", 210.9]], "dead": true}
+{"cube": "47:351", "pairing": 23, "tries": [["1", "SURVIVE", 7.0], ["9", "SURVIVE", 81.1], ["10", "dead", 73.9]], "dead": true}
+{"cube": "47:351", "pairing": 27, "tries": [["1", "SURVIVE", 128.4], ["9", "SURVIVE", 44.9], ["10", "dead", 74.0]], "dead": true}
+{"cube": "50:811", "pairing": 9, "tries": [["1", "dead", 213.8]], "dead": true}
+{"cube": "52:813", "pairing": 84, "tries": [["1", "dead", 204.7]], "dead": true}
+{"cube": "52:937", "pairing": 3, "tries": [["1", "dead", 215.0]], "dead": true}
+{"cube": "53:939", "pairing": 119, "tries": [["1", "dead", 219.0]], "dead": true}
+{"cube": "54:195", "pairing": 38, "tries": [["1", "dead", 203.3]], "dead": true}
+{"cube": "54:195", "pairing": 40, "tries": [["1", "dead", 185.2]], "dead": true}

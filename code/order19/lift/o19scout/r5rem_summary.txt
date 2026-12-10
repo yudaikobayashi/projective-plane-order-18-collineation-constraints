@@ -1,0 +1,21 @@
+classes 107 active 99  (class,type) pairs 377392  distinct types 370032
+coverage histogram (bucket [2^b,2^(b+1))):
+  >=1: 363692
+  >=2: 6220
+  >=4: 115
+  >=8: 5
+per-class min 4-row cube count (cheapest (A,B) pair):
+  <=5.64e+04: 8
+  <=4.95e+06: 8
+  <=9.28e+07: 13
+  <=4.34e+08: 24
+  <=8.2e+09: 15
+  <=1.5e+11: 1
+  <=1e+99: 30
+  no modelled pair: 0
+query 3030|3014|2200|2200|2200|1111|1111|1111|1111|1111|1111|0341|0303|0011|0011|0011|0011: 0 classes
+greedy (type cost <= 1e+99): coverable classes 99, cover size 36 (50%: 11, 90%: 29, 99%: 0), sum of cube counts 5.3e+14, types w/o modelled pair 0
+greedy (type cost <= 4.34e+08): coverable classes 53, cover size 23 (50%: 5, 90%: 0, 99%: 0), sum of cube counts 4.676e+09, types w/o modelled pair 0
+greedy (type cost <= 9.28e+07): coverable classes 29, cover size 19 (50%: 6, 90%: 0, 99%: 0), sum of cube counts 8.696e+08, types w/o modelled pair 0
+greedy (type cost <= 4.95e+06): coverable classes 16, cover size 11 (50%: 4, 90%: 0, 99%: 0), sum of cube counts 3.974e+07, types w/o modelled pair 0
+sum over classes of per-class min cube count: 5.403e+13

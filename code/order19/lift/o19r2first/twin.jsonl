@@ -1,0 +1,8 @@
+{"ph": "ph", "A": 0, "B": 1, "rows": "2,3,4,5,6,7,8,9,10,11,12,13,14", "survivors": 1, "truth_found": [7, 10], "done": "DONE pairs 5 nodes1 5 survive 1 unknown 0 subtrees 1 sec 20.7 kill: r2=2 r16=2"}
+{"ph": "ph", "A": 2, "B": 5, "rows": "0,1,3,4,6,7,8,9,10,11,12,13,14", "survivors": 1, "truth_found": [3, 14], "done": "DONE pairs 5 nodes1 5 survive 1 unknown 0 subtrees 1 sec 22.5 kill: r0=2 r16=2"}
+{"ph": "ph", "A": 3, "B": 9, "rows": "0,1,2,4,5,6,7,8,10,11,12,13,14", "survivors": 1, "truth_found": [1, 4, 13, 16], "done": "DONE pairs 6 nodes1 6 survive 1 unknown 0 subtrees 1 sec 68.4 kill: r16=5"}
+{"ph": "ph", "A": 4, "B": 11, "rows": "0,1,2,3,5,6,7,8,9,10,12,13,14", "survivors": 1, "truth_found": [2, 15], "done": "DONE pairs 6 nodes1 6 survive 1 unknown 0 subtrees 1 sec 194.5 kill: r0=2 r16=3"}
+{"ph": "ph", "A": 6, "B": 13, "rows": "0,1,2,3,4,5,7,8,9,10,11,12,14", "survivors": 1, "truth_found": [1, 16], "done": "DONE pairs 5 nodes1 5 survive 1 unknown 0 subtrees 1 sec 473.4 kill: r0=2 r16=2"}
+{"ph": "ph", "A": 7, "B": 14, "rows": "0,1,2,3,4,5,6,8,9,10,11,12,13", "survivors": 1, "truth_found": [3, 5, 12, 14], "done": "DONE pairs 6 nodes1 6 survive 1 unknown 0 subtrees 1 sec 75.7 kill: r16=5"}
+{"ph": "ph", "A": 1, "B": 8, "rows": "0,2,3,4,5,6,7,9,10,11,12,13,14", "survivors": 1, "truth_found": [1, 4, 13, 16], "done": "DONE pairs 6 nodes1 6 survive 1 unknown 0 subtrees 1 sec 216.8 kill: r16=5"}
+{"ph": "ph", "A": 10, "B": 12, "rows": "0,1,2,3,4,5,6,7,8,9,11,13,14", "survivors": 1, "truth_found": [2, 15], "done": "DONE pairs 5 nodes1 5 survive 1 unknown 0 subtrees 1 sec 132.4 kill: r0=2 r1=1 r16=1"}

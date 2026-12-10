@@ -1,0 +1,19 @@
+h=7: patterns 1: [((0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (2, 4), (2, 5))]
+  pattern ((0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (2, 4), (2, 5)): abstract non-pure fillings 360, not Latin-completable 0
+rep 0 done: placements 7200, f tried 0, decomposable 0, classes 0 (69s)
+rep 1 done: placements 7200, f tried 0, decomposable 0, classes 0 (84s)
+rep 2 done: placements 7200, f tried 54, decomposable 0, classes 0 (94s)
+rep 3 done: placements 7200, f tried 114, decomposable 0, classes 0 (105s)
+rep 4 done: placements 7200, f tried 174, decomposable 0, classes 0 (118s)
+rep 5 done: placements 7200, f tried 498, decomposable 0, classes 0 (129s)
+rep 6 done: placements 7200, f tried 786, decomposable 0, classes 0 (144s)
+rep 7 done: placements 7200, f tried 1074, decomposable 0, classes 0 (150s)
+rep 8 done: placements 7200, f tried 1338, decomposable 0, classes 0 (161s)
+rep 9 done: placements 7200, f tried 1518, decomposable 0, classes 0 (174s)
+rep 10 done: placements 7200, f tried 1704, decomposable 0, classes 0 (186s)
+rep 11 done: placements 7200, f tried 1812, decomposable 0, classes 0 (203s)
+rep 12 done: placements 7200, f tried 1920, decomposable 0, classes 0 (221s)
+rep 13 done: placements 7200, f tried 2106, decomposable 0, classes 0 (231s)
+rep 14 done: placements 7200, f tried 2190, decomposable 0, classes 0 (237s)
+rep 15 done: placements 7200, f tried 2190, decomposable 0, classes 0 (245s)
+DONE

@@ -1,0 +1,3 @@
+# per-row root existence for one pairing: probe.sh KIDX A B iA iB PAIRIDX NODELIM ROWS...
+K=$(sed -n $(($1+1))p ../o19rK/K_r4_all.txt | cut -d' ' -f2); A=$2; B=$3; iA=$4; iB=$5; t=$6; nl=$7; shift 7
+for r in "$@"; do echo -n "r$r "; timeout 120 ./cf_new.exe $K $A $B one $iA $iB rows=$r nodelim=$nl dump pair=$t 2>/dev/null | grep -A1 root | grep -B1 "^pairing $t:" | head -1 | cut -c1-70; done
