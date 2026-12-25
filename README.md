@@ -1,6 +1,6 @@
 # The collineation group of a projective plane of order 18
 
-> **Status.** Draft preprint, **not peer reviewed**; novelty not verified against the literature.
+> **Status.** Draft preprint, **not peer reviewed**. We did not find the main result in the literature we searched. Known: the lemma that a group of (Q, L)-elations of order n/2 gives a Hadamard matrix is the case n ≡ 2 (mod 4) of an argument of Suetake (*RIMS Kôkyûroku* 1109 (1999), 90–100, Theorem 2.7, read; *J. Combin. Theory Ser. A* 93 (2001), 93–111, review only), who treats n ≡ 0 (mod 4); the parity condition for elements of prime order is a theorem of Lander (*J. London Math. Soc. (2)* 24 (1981), 193–204, abstract only).
 > Most derivations and all programs were done by AI (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results.
 
 **Main result.** If a projective plane Π of order 18 exists, then Aut Π is one of the following:
@@ -12,7 +12,7 @@
 
 In particular every collineation has order 1, 3, 5, 7, 9 or 19.
 
-The computer-assisted steps are: no collineation of order 17 ([finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², the group C15 (code in `code/order5/c15B`, `code/order5/c15C`), an enumeration of admissible permutation groups (used for the bound 3^3), and no collineation of order 27. Each was done with at least two independently written programs (for C15 with one exception: the lifting of the top layer, one program in Python and a C port); code and data are in [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words). Everything else is by hand.
+The computer-assisted steps are: no collineation of order 17 ([projective-plane-order-18-no-collineation-17](https://github.com/yudaikobayashi/projective-plane-order-18-no-collineation-17)); no collineation group of order 49, no group 19 ⋊ 3, the fixed structure in 7 ⋊ 3, the group C5 × C3², the group C15 (code in `code/order5/c15B`, `code/order5/c15C`), an enumeration of admissible permutation groups (used for the bound 3^3), and no collineation of order 27. Each was done with at least two independently written programs (for C15 with one exception: the lifting of the top layer, one program in Python and a C port); code and data are in [projective-plane-order-18-small-words](https://github.com/yudaikobayashi/projective-plane-order-18-small-words). Everything else is by hand.
 
 **Open cases.** Single collineations of order 5, 7 and 19; C7 ⋊ C3 (one type); three types of elements of order 9.
 
@@ -38,8 +38,8 @@ The computer-assisted steps are: no collineation of order 17 ([finite-projective
 
 Each repository holds one paper.
 
-- [finite-projective-plane-order-18](https://github.com/yudaikobayashi/finite-projective-plane-order-18): no collineation of order 17 (computer-assisted).
-- [projective-plane-18-collineation-constraints](https://github.com/yudaikobayashi/projective-plane-18-collineation-constraints): the structure of the full collineation group.
-- [plane18-small-words](https://github.com/yudaikobayashi/plane18-small-words): small words in the binary code of the plane, and the computer searches used by the collineation paper.
+- [projective-plane-order-18-no-collineation-17](https://github.com/yudaikobayashi/projective-plane-order-18-no-collineation-17): no collineation of order 17 (computer-assisted).
+- [projective-plane-order-18-collineation-constraints](https://github.com/yudaikobayashi/projective-plane-order-18-collineation-constraints): the structure of the full collineation group.
+- [projective-plane-order-18-small-words](https://github.com/yudaikobayashi/projective-plane-order-18-small-words): small words in the binary code of the plane, and the computer searches used by the collineation paper.
 
 License: CC BY 4.0.
