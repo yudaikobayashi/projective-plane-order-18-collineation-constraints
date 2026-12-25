@@ -1,6 +1,6 @@
 # The collineation group of a projective plane of order 18
 
-> **Status.** Draft preprint, **not peer reviewed**. We did not find the main result in the literature we searched. Known: the lemma that a group of (Q, L)-elations of order n/2 gives a Hadamard matrix is the case n ≡ 2 (mod 4) of an argument of Suetake (*RIMS Kôkyûroku* 1109 (1999), 90–100, Theorem 2.7, read; *J. Combin. Theory Ser. A* 93 (2001), 93–111, review only), who treats n ≡ 0 (mod 4); the parity condition for elements of prime order is a theorem of Lander (*J. London Math. Soc. (2)* 24 (1981), 193–204, abstract only).
+> **Status.** Draft preprint, **not peer reviewed**. We did not find the main result in the literature we searched. Known: the lemma that a group of (Q, L)-elations of order n/2 gives a Hadamard matrix is the case n ≡ 2 (mod 4) of an argument of Suetake (*RIMS Kôkyûroku* 1109 (1999), 90–100, Theorem 2.7, read; *J. Combin. Theory Ser. A* 93 (2001), 93–111, Theorem 2.8, read in part), who treats n ≡ 0 (mod 4); the parity condition for elements of prime order is a theorem of Lander (*J. London Math. Soc. (2)* 24 (1981), 193–204, abstract only; also *Symmetric Designs: An Algebraic Approach*, 1983, Theorem 3.20(2), read).
 > Most derivations and all programs were done by AI (Claude, Anthropic) under the author's direction; the author set the problem, directed the research and judged the results.
 
 **Main result.** If a projective plane Π of order 18 exists, then Aut Π is one of the following:
