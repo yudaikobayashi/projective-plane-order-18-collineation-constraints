@@ -38,6 +38,8 @@ The computer-assisted steps are: no collineation of order 17 ([projective-plane-
 
 Each repository holds one paper.
 
+Ideas that were tried for order 18 and did not work are recorded, with the reasons, in [`approaches-that-did-not-work/`](approaches-that-did-not-work/).
+
 - [projective-plane-order-18-no-collineation-17](https://github.com/yudaikobayashi/projective-plane-order-18-no-collineation-17): no collineation of order 17 (computer-assisted).
 - [projective-plane-order-18-collineation-constraints](https://github.com/yudaikobayashi/projective-plane-order-18-collineation-constraints): the structure of the full collineation group.
 - [projective-plane-order-18-small-words](https://github.com/yudaikobayashi/projective-plane-order-18-small-words): small words in the binary code of the plane, and the computer searches used by the collineation paper.
